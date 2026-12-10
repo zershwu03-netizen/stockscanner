@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>StockRadar v5.4</title>
+<title>StockRadar v5.5</title>
 <style>
   :root{
     --bg:#f7f8fa; --card:#ffffff; --ink:#111827; --text2:#374151; --text3:#6b7280;
@@ -120,7 +120,7 @@
   <div class="top-inner">
     <div class="row1">
       <div>
-        <div class="brand">StockRadar <span>v5.4</span></div>
+        <div class="brand">StockRadar <span>v5.5</span></div>
         <div class="date" id="today-line">免費即時報價 · Yahoo</div>
       </div>
       <div style="display:flex;gap:8px">
@@ -238,7 +238,12 @@ function fmtMoney(n) { return fmtInt(Math.abs(Number(n) || 0)); }
 function fmtSigned(n) { return (Number(n) >= 0 ? '+' : '-') + fmtMoney(n); }
 function num(v, dp) { return Number(v || 0).toLocaleString('zh-TW', { minimumFractionDigits: dp, maximumFractionDigits: dp }); }
 function good(v) { return Number.isFinite(Number(v)) && Number(v) > 0; }
-function displaySym(p) { return String(p.displaySym || p.sym || '').replace('.TW', '').replace('.TWO', '').toUpperCase(); }
+function displaySym(p) {
+  /* 3264.TWO 這類代號：以 sym 為準去後綴（備份裡存的 displaySym 可能是舊版誤算的 3264O） */
+  var s = String(p.sym || '');
+  if (/\.TWO?$/i.test(s)) return s.replace(/\.TWO?$/i, '').toUpperCase();
+  return String(p.displaySym || s).replace('.TWO', '').replace('.TW', '').toUpperCase();
+}
 /* 常見持倉的中文名（沒有的就顯示英文原名） */
 var ZH_NAMES = {
   '2330': '台積電', '0050': '元大台灣50', '0051': '元大中型100', '2408': '南亞科',
@@ -386,7 +391,7 @@ async function loadSnapshot() {
           if (q.name && !p.name) p.name = q.name;
           if (q.resolvedSymbol && q.resolvedSymbol !== p.sym) {
             p.sym = q.resolvedSymbol;
-            p.displaySym = q.resolvedSymbol.replace('.TW', '').replace('.TWO', '');
+            p.displaySym = q.resolvedSymbol.replace('.TWO', '').replace('.TW', '');
           }
         }
       });
@@ -501,7 +506,7 @@ function filteredGroups() {
   var list = groups().filter(function (g) {
     if (state.market !== 'all' && g.market !== state.market) return false;
     if (q) {
-      var hay = [g.symbol, g.name, g.brokers.join(' ')].join(' ').toLowerCase();
+      var hay = [g.symbol, g.name, zhName(g.symbol), g.brokers.join(' ')].join(' ').toLowerCase();
       if (hay.indexOf(q) === -1) return false;
     }
     return true;
@@ -577,8 +582,8 @@ function cardHtml(g) {
   var pills = g.refs.map(function (r) {
     return '<span class="broker-pill">' + esc(brokerOf(r.p)) + (g.market === 'us' ? ' · ' + esc(acctOf(r.p, g.market)) : '') + '</span>';
   }).join('');
-  /* v5.4：卡片只顯示總額，不顯示每股成本、不顯示全名。
-     美金帳戶用 US$（不換算台幣），台幣帳戶／台股用 NT$。 */
+  /* v5.5：台股卡片顯示代號＋名稱（ZH_NAMES 中文名優先，其次為存入的名稱，都沒有就只顯示代號）；
+     美股卡片只顯示代號，不顯示全名。卡片只顯示總額，不顯示每股成本。 */
   var isUsdAcct = g.market === 'us' && g.acct !== '台幣';
   var totalCostText = isUsdAcct ? 'US$ ' + fmtInt(g.cost) : 'NT$ ' + fmtInt(g.acct === '台幣' && g.market === 'us' ? g.costTwd : g.cost);
   var marketText = g.value == null ? '—' : (isUsdAcct ? 'US$ ' + fmtInt(g.value) : 'NT$ ' + fmtInt(g.valueTwd));
@@ -589,8 +594,10 @@ function cardHtml(g) {
     pnlText = (pnlAmt >= 0 ? '+' : '-') + prefix + fmtInt(Math.abs(pnlAmt)) + ' (' + (g.pct >= 0 ? '+' : '') + g.pct.toFixed(1) + '%)';
   }
   var retCls = g.pct == null ? '' : (g.pct >= 0 ? 'up' : 'down');
+  var twName = g.market === 'tw' ? (zhName(g.symbol) || g.name || '') : '';
+  var titleText = g.market === 'tw' && twName ? g.symbol + ' ' + twName : g.symbol;
   return '<div class="card">' +
-    '<div class="card-top"><div><div class="sym">' + esc(g.symbol) + '</div></div>' +
+    '<div class="card-top"><div><div class="sym">' + esc(titleText) + '</div></div>' +
     '<div><div class="price">' + priceText + '</div>' + priceSub + '</div></div>' +
     '<div class="broker-row">' + pills + '</div>' +
     '<div class="meta">' +
