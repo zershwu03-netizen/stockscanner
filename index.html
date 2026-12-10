@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>StockRadar v5.3</title>
+<title>StockRadar v5.4</title>
 <style>
   :root{
     --bg:#f7f8fa; --card:#ffffff; --ink:#111827; --text2:#374151; --text3:#6b7280;
@@ -120,7 +120,7 @@
   <div class="top-inner">
     <div class="row1">
       <div>
-        <div class="brand">StockRadar <span>v5.3</span></div>
+        <div class="brand">StockRadar <span>v5.4</span></div>
         <div class="date" id="today-line">免費即時報價 · Yahoo</div>
       </div>
       <div style="display:flex;gap:8px">
@@ -575,32 +575,32 @@ function cardHtml(g) {
     priceSub = '<div class="price-sub" style="color:var(--text3)">更新 ' + new Date(g.updated).toLocaleString('zh-TW', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }) + '</div>';
   }
   var pills = g.refs.map(function (r) {
-    return '<span class="broker-pill">' + esc(brokerOf(r.p)) + (g.market === 'us' ? ' · ' + esc(acctOf(r.p, g.market)) : '') + ' · ' + fmtQty(r.p.qty) + ' 股</span>';
+    return '<span class="broker-pill">' + esc(brokerOf(r.p)) + (g.market === 'us' ? ' · ' + esc(acctOf(r.p, g.market)) : '') + '</span>';
   }).join('');
-  var costText = g.refs.map(function (r) { return g.market === 'us' ? (acctOf(r.p, g.market) === '台幣' ? 'NT$' + num(r.p.cost, 0) + '/股' : '$' + num(r.p.cost, dp)) : num(r.p.cost, dp); }).join(' / ');
-  var twdDetail = '';
-  if (g.market === 'us' && g.acct === '台幣') {
-    var avgTxt = g.avgUsd != null ? '成交均價 US$' + num(g.avgUsd, 2) : '';
-    var totTxt = g.totalTwd != null ? '總成本 NT$' + fmtInt(g.totalTwd) : '';
-    if (avgTxt || totTxt) twdDetail = '<div class="meta-row"><span>' + [avgTxt, totTxt].filter(function (s) { return s; }).join(' · ') + '</span></div>';
+  /* v5.4：卡片只顯示總額，不顯示每股成本、不顯示全名。
+     美金帳戶用 US$（不換算台幣），台幣帳戶／台股用 NT$。 */
+  var isUsdAcct = g.market === 'us' && g.acct !== '台幣';
+  var totalCostText = isUsdAcct ? 'US$ ' + fmtInt(g.cost) : 'NT$ ' + fmtInt(g.acct === '台幣' && g.market === 'us' ? g.costTwd : g.cost);
+  var marketText = g.value == null ? '—' : (isUsdAcct ? 'US$ ' + fmtInt(g.value) : 'NT$ ' + fmtInt(g.valueTwd));
+  var pnlAmt = isUsdAcct ? (g.value == null ? null : g.value - g.cost) : g.pnlTwd;
+  var pnlText = '—';
+  if (pnlAmt != null && g.pct != null) {
+    var prefix = isUsdAcct ? 'US$ ' : 'NT$ ';
+    pnlText = (pnlAmt >= 0 ? '+' : '-') + prefix + fmtInt(Math.abs(pnlAmt)) + ' (' + (g.pct >= 0 ? '+' : '') + g.pct.toFixed(1) + '%)';
   }
-  var valueText = g.value == null ? '—' : (g.market === 'us'
-    ? 'US$ ' + fmtInt(g.value) + ' / NT$ ' + fmtInt(g.valueTwd)
-    : 'NT$ ' + fmtInt(g.value));
-  var retText = g.pct == null ? '—' : (g.pct >= 0 ? '+' : '') + g.pct.toFixed(1) + '%';
   var retCls = g.pct == null ? '' : (g.pct >= 0 ? 'up' : 'down');
   return '<div class="card">' +
-    '<div class="card-top"><div><div class="sym">' + esc(g.symbol) + (zhName(g.symbol) ? ' ' + esc(zhName(g.symbol)) : '') + '</div>' +
-    '<div class="name">' + esc(g.name || (g.market === 'us' ? '美股' : '台股')) + '</div></div>' +
+    '<div class="card-top"><div><div class="sym">' + esc(g.symbol) + '</div></div>' +
     '<div><div class="price">' + priceText + '</div>' + priceSub + '</div></div>' +
-    '<div class="broker-row">' + pills +
-    '<button class="edit-btn" type="button" onclick="openEditModal(\'' + esc(g.key) + '\')">修改股數</button></div>' +
-    '<div class="meta"><div class="meta-row"><span>成本 ' + costText + '</span></div>' + twdDetail +
-    '<div class="meta-row"><span>市值 ' + valueText + '</span><span class="ret ' + retCls + '">' + retText + '</span></div></div>' +
+    '<div class="broker-row">' + pills + '</div>' +
+    '<div class="meta">' +
+    '<div class="meta-row"><span>持倉數量</span><b>' + fmtQty(g.qty) + ' 股</b></div>' +
+    '<div class="meta-row"><span>總成本</span><b>' + totalCostText + '</b></div>' +
+    '<div class="meta-row"><span>總預估現值</span><b>' + marketText + '</b></div>' +
+    '<div class="meta-row"><span>總預估損益</span><span class="ret ' + retCls + '">' + pnlText + '</span></div></div>' +
     '<div class="actions">' +
+    '<button class="btn small light" type="button" onclick="openEditModal(\'' + esc(g.key) + '\')">修改股數</button>' +
     '<button class="btn small" type="button" style="background:var(--blue-bg);color:var(--blue)" onclick="openSellModal(\'' + esc(g.key) + '\')">賣出</button>' +
-    '<button class="btn small light" type="button" onclick="setManualPrice(\'' + esc(g.key) + '\')">手動現價</button>' +
-    '<button class="btn small light" type="button" onclick="removeGroup(\'' + esc(g.key) + '\')">刪除</button>' +
     '</div></div>';
 }
 function renderHoldings() {
@@ -719,6 +719,8 @@ function openEditModal(key) {
     '<div class="field"><label>股數</label><input id="edit-qty" type="number" step="any" min="0" value="' + esc(g.refs[0].p.qty) + '"></div>' +
     '<div class="field"><label>均價' + (g.market === 'us' ? (g.acct === '台幣' ? '（NT$/股，由總成本自動算出）' : '（US$）') : '（NT$）') + '</label><input id="edit-cost" type="number" step="any" min="0" value="' + esc(g.refs[0].p.cost) + '"></div>' + twdFields +
     '<div class="field"><div class="hint">股數跟均價直接改，改完按儲存就好。不用每次扣款都改，想到再改也可以。股數改成 0 會移除這筆持倉。</div></div>' +
+    '<div class="modal-actions" style="margin-top:12px"><button class="btn light" type="button" onclick="editManualPrice(\'' + esc(g.key) + '\')">手動現價</button>' +
+    '<button class="btn light" type="button" onclick="editRemoveGroup(\'' + esc(g.key) + '\')">刪除此持倉</button></div>' +
     '<div class="modal-actions"><button class="btn light" type="button" onclick="closeModal()">取消</button>' +
     '<button class="btn" type="button" onclick="saveEdit(\'' + esc(g.key) + '\')">確認儲存</button></div>');
   window._editGroup = g;
@@ -771,7 +773,7 @@ function saveEdit(key) {
     toast('已移除此持倉');
     return;
   }
-  ref.p.qty = parseFloat(qty.toFixed(4));
+  ref.p.qty = parseFloat(qty.toFixed(6));
   ref.p.cost = parseFloat(cost.toFixed(4));
   if (g.market === 'us') { if (acctSel === '美金' || acctSel === '台幣') ref.p.acct = acctSel; }
   else ref.p.acct = '台幣';
@@ -860,7 +862,7 @@ function confirmSell(key) {
   saveRealizedTrades();
   var remain = Number(ref.p.qty) - qty;
   if (remain <= 0.0001) portfolio[ref.market].splice(ref.index, 1);
-  else ref.p.qty = parseFloat(remain.toFixed(4));
+  else ref.p.qty = parseFloat(remain.toFixed(6));
   savePortfolio(); renderAll(); closeModal();
   toast('已賣出 ' + displaySym(ref.p) + ' ' + fmtQty(qty) + ' 股');
 }
@@ -918,7 +920,7 @@ function saveAddPosition() {
     var oldAvgUsd = avgUsdOf(existing);
     var totalQty = oldQty + qty;
     existing.cost = parseFloat((((oldCost * oldQty) + cost * qty) / totalQty).toFixed(4));
-    existing.qty = parseFloat(totalQty.toFixed(4));
+    existing.qty = parseFloat(totalQty.toFixed(6));
     if (market === 'us' && acct === '台幣') {
       existing.totalTwd = parseFloat(((oldTotTwd != null ? oldTotTwd : oldCost * oldQty) + totalTwd).toFixed(2));
       existing.cost = parseFloat((existing.totalTwd / totalQty).toFixed(4));
@@ -1107,6 +1109,9 @@ function removeGroup(key) {
   savePortfolio(); renderAll();
   toast('已刪除 ' + g.symbol);
 }
+/* v5.4：手動現價 / 刪除從卡片移到「修改股數」視窗內，功能不變 */
+function editManualPrice(key) { closeModal(); setManualPrice(key); }
+function editRemoveGroup(key) { closeModal(); removeGroup(key); }
 
 /* ---------- 備份 / 還原（格式與 v4 相同） ---------- */
 function exportPortfolio() {
@@ -1217,7 +1222,7 @@ function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
 function fmtQty(q) {
   var v = Number(q) || 0;
   if (Number.isInteger(v)) return v.toLocaleString('zh-TW');
-  return String(parseFloat(v.toFixed(4)));
+  return String(parseFloat(v.toFixed(6)));
 }
 async function init() {
   bindEvents();
@@ -1236,7 +1241,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 else init();
 
 /* 供測試用的掛鉤（不影響使用） */
-window.SR5 = { state: state, groups: groups, totals: totals, renderAll: renderAll, scrollToTop: scrollToTop, importPortfolioData: importPortfolioData, refreshLive: refreshLive, loadSnapshot: loadSnapshot, getFx: getFx, acctOf: acctOf, costTwdOf: costTwdOf, totalTwdOf: totalTwdOf, avgUsdOf: avgUsdOf, priceLookup: priceLookup, fmtChip: fmtChip, openEditModal: openEditModal, saveEdit: saveEdit, openSellModal: openSellModal, confirmSell: confirmSell, openAddPosition: openAddPosition, saveAddPosition: saveAddPosition, openBuyRecord: openBuyRecord, saveBuyRecord: saveBuyRecord, openManualSell: openManualSell };
+window.SR5 = { state: state, groups: groups, totals: totals, cardHtml: cardHtml, setManualPrice: setManualPrice, removeGroup: removeGroup, renderAll: renderAll, scrollToTop: scrollToTop, importPortfolioData: importPortfolioData, refreshLive: refreshLive, loadSnapshot: loadSnapshot, getFx: getFx, acctOf: acctOf, costTwdOf: costTwdOf, totalTwdOf: totalTwdOf, avgUsdOf: avgUsdOf, priceLookup: priceLookup, fmtChip: fmtChip, openEditModal: openEditModal, saveEdit: saveEdit, openSellModal: openSellModal, confirmSell: confirmSell, openAddPosition: openAddPosition, saveAddPosition: saveAddPosition, openBuyRecord: openBuyRecord, saveBuyRecord: saveBuyRecord, openManualSell: openManualSell };
 </script>
 </body>
 </html>
