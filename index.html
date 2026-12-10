@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>StockRadar v5.2</title>
+<title>StockRadar v5.3</title>
 <style>
   :root{
     --bg:#f7f8fa; --card:#ffffff; --ink:#111827; --text2:#374151; --text3:#6b7280;
@@ -120,7 +120,7 @@
   <div class="top-inner">
     <div class="row1">
       <div>
-        <div class="brand">StockRadar <span>v5.2</span></div>
+        <div class="brand">StockRadar <span>v5.3</span></div>
         <div class="date" id="today-line">免費即時報價 · Yahoo</div>
       </div>
       <div style="display:flex;gap:8px">
@@ -161,7 +161,7 @@
   </div>
   <div class="section" id="holdings-section"><span>持倉 · 依券商分開記</span><span id="holdings-count"></span></div>
   <div id="holdings-list"></div>
-  <div class="note warn"><b>國泰複委託分帳戶</b><br>同一檔分美金／台幣扣款時，成本幣別不同不能合併：先用「修改股數」把原本那筆改成美金帳戶的股數，再新增一筆同檔、扣款幣別選「台幣」的持倉，兩邊成本分開記。</div>
+  <div class="note warn"><b>國泰複委託分帳戶</b><br>同一檔分美金／台幣扣款時，成本幣別不同不能合併：先用「修改股數」把原本那筆改成美金帳戶的股數，再新增一筆同檔、扣款幣別選「台幣」的持倉，兩邊成本分開記。台幣帳戶請照券商明細填成交均價（USD）與總成本（TWD），不要把 USD 均價當成台幣均價填。</div>
 
   <div class="note" id="quote-note"><b>報價說明</b><br>先讀取排程報價（quotes.json），再由瀏覽器直接向 Yahoo 免費抓即時價，每 60 秒更新一次；連不上時保留舊價，不用另外付費。</div>
 
@@ -266,11 +266,32 @@ function acctOf(p, market) {
   if (a === '台幣' || a === 'TWD' || a === 'twd') return '台幣';
   return market === 'us' ? '美金' : '台幣';
 }
+/* 台幣扣款的美股：券商明細給的是成交均價 USD 與總成本 TWD。
+   總成本 TWD 以明細為準（買入當下匯率換算），不以後來的匯率重算。
+   新欄位 totalTwd / avgUsd 為選填，舊資料沒有時走舊的 cost*qty 邏輯。 */
+function totalTwdOf(p, market) {
+  if (market === 'us' && acctOf(p, market) === '台幣' && Number(p.totalTwd) > 0) return Number(p.totalTwd);
+  return null;
+}
+function avgUsdOf(p) { return Number(p.avgUsd) > 0 ? Number(p.avgUsd) : null; }
 function costTwdOf(p, market) {
+  var t = totalTwdOf(p, market);
+  if (t != null) return t;
   var c = (Number(p.cost) || 0) * (Number(p.qty) || 0);
   if (market === 'us' && acctOf(p, market) === '台幣') return c;
   if (market === 'us') return c * getFx();
   return c;
+}
+/* 同檔現價查詢：任一筆持倉有現價，同檔其他筆（例如新加的台幣帳戶）就共用，卡片不再顯示 — */
+function priceLookup() {
+  var m = {};
+  ['tw', 'us'].forEach(function (market) {
+    (portfolio[market] || []).forEach(function (p) {
+      var k = String(p.sym || '').toUpperCase();
+      if (good(p.price) && !m[k]) m[k] = { price: Number(p.price), prevClose: Number(p.prevClose) || null, name: p.name || '', lastUpdatedAt: Number(p.lastUpdatedAt) || 0, lastUpdate: p.lastUpdate || '' };
+    });
+  });
+  return m;
 }
 /* chip 專用：超過一百萬只顯示萬，避免在手機上跑出版面 */
 function fmtChip(prefix, value) {
@@ -436,6 +457,7 @@ var state = { market: 'all', sort: 'value', query: '' };
 
 function groups() {
   var map = {};
+  var lookup = priceLookup();
   ['tw', 'us'].forEach(function (market) {
     (portfolio[market] || []).forEach(function (p, index) {
       var sym = displaySym(p);
@@ -449,8 +471,11 @@ function groups() {
       g.cost += (Number(p.cost) || 0) * qty;
       g.costTwd += costTwdOf(p, market);
       if (!g.name && p.name) g.name = p.name;
+      var lk = lookup[String(p.sym || '').toUpperCase()];
       if (g.price == null && good(p.price)) { g.price = Number(p.price); g.prevClose = Number(p.prevClose) || null; }
-      var up = Number(p.lastUpdatedAt) || 0;
+      else if (g.price == null && lk) { g.price = lk.price; g.prevClose = lk.prevClose; }
+      if (!g.name && lk && lk.name) g.name = lk.name;
+      var up = Math.max(Number(p.lastUpdatedAt) || 0, lk ? lk.lastUpdatedAt : 0);
       if (up > g.updated) g.updated = up;
     });
     return;
@@ -466,6 +491,8 @@ function groups() {
     g.pnl = g.market === 'us' && g.acct === '台幣' ? (g.pnlTwd == null ? null : g.pnlTwd / fx) : (g.value == null ? null : g.value - g.cost);
     g.pct = (g.pnlTwd == null || !g.costTwd) ? null : g.pnlTwd / g.costTwd * 100;
     g.brokers = g.refs.map(function (r) { return brokerOf(r.p); });
+    g.avgUsd = null; g.totalTwd = null;
+    g.refs.forEach(function (r) { var a = avgUsdOf(r.p); if (a != null) g.avgUsd = a; var t = totalTwdOf(r.p, g.market); if (t != null) g.totalTwd = (g.totalTwd || 0) + t; });
     return g;
   });
 }
@@ -487,6 +514,7 @@ function filteredGroups() {
 }
 function totals() {
   var fx = getFx();
+  var lookup = priceLookup();
   var twValue = 0, twCost = 0, usValueUsd = 0, usCostUsd = 0, totalValue = 0, totalCost = 0, pricedCost = 0, count = 0, missing = 0;
   var usCostTwd = 0, usValueTwd = 0;
   ['tw', 'us'].forEach(function (market) {
@@ -495,8 +523,9 @@ function totals() {
       var cost = (Number(p.cost) || 0) * (Number(p.qty) || 0);
       var costTwd = costTwdOf(p, market);
       if (market === 'us') { usCostUsd += cost; usCostTwd += costTwd; } else { twCost += cost; }
-      if (good(p.price)) {
-        var value = Number(p.price) * (Number(p.qty) || 0);
+      var effPrice = good(p.price) ? Number(p.price) : (lookup[String(p.sym || '').toUpperCase()] ? lookup[String(p.sym || '').toUpperCase()].price : null);
+      if (good(effPrice)) {
+        var value = effPrice * (Number(p.qty) || 0);
         pricedCost += costTwd;
         totalValue += value * (market === 'us' ? fx : 1);
         totalCost += costTwd;
@@ -548,7 +577,13 @@ function cardHtml(g) {
   var pills = g.refs.map(function (r) {
     return '<span class="broker-pill">' + esc(brokerOf(r.p)) + (g.market === 'us' ? ' · ' + esc(acctOf(r.p, g.market)) : '') + ' · ' + fmtQty(r.p.qty) + ' 股</span>';
   }).join('');
-  var costText = g.refs.map(function (r) { return g.market === 'us' ? (acctOf(r.p, g.market) === '台幣' ? 'NT$' + num(r.p.cost, 0) : '$' + num(r.p.cost, dp)) : num(r.p.cost, dp); }).join(' / ');
+  var costText = g.refs.map(function (r) { return g.market === 'us' ? (acctOf(r.p, g.market) === '台幣' ? 'NT$' + num(r.p.cost, 0) + '/股' : '$' + num(r.p.cost, dp)) : num(r.p.cost, dp); }).join(' / ');
+  var twdDetail = '';
+  if (g.market === 'us' && g.acct === '台幣') {
+    var avgTxt = g.avgUsd != null ? '成交均價 US$' + num(g.avgUsd, 2) : '';
+    var totTxt = g.totalTwd != null ? '總成本 NT$' + fmtInt(g.totalTwd) : '';
+    if (avgTxt || totTxt) twdDetail = '<div class="meta-row"><span>' + [avgTxt, totTxt].filter(function (s) { return s; }).join(' · ') + '</span></div>';
+  }
   var valueText = g.value == null ? '—' : (g.market === 'us'
     ? 'US$ ' + fmtInt(g.value) + ' / NT$ ' + fmtInt(g.valueTwd)
     : 'NT$ ' + fmtInt(g.value));
@@ -560,7 +595,7 @@ function cardHtml(g) {
     '<div><div class="price">' + priceText + '</div>' + priceSub + '</div></div>' +
     '<div class="broker-row">' + pills +
     '<button class="edit-btn" type="button" onclick="openEditModal(\'' + esc(g.key) + '\')">修改股數</button></div>' +
-    '<div class="meta"><div class="meta-row"><span>成本 ' + costText + '</span></div>' +
+    '<div class="meta"><div class="meta-row"><span>成本 ' + costText + '</span></div>' + twdDetail +
     '<div class="meta-row"><span>市值 ' + valueText + '</span><span class="ret ' + retCls + '">' + retText + '</span></div></div>' +
     '<div class="actions">' +
     '<button class="btn small" type="button" style="background:var(--blue-bg);color:var(--blue)" onclick="openSellModal(\'' + esc(g.key) + '\')">賣出</button>' +
@@ -587,10 +622,11 @@ function renderBuyRecords() {
   el.innerHTML = buyTrades.slice(0, 80).map(function (t, i) {
     var cur = t.market === 'us' ? '$' : '';
     var total = (Number(t.total) || 0) || (Number(t.price) || 0) * (Number(t.qty) || 0);
+    var amtText = (t.market === 'us' && t.acct === '台幣' && Number(t.totalTwd) > 0) ? 'NT$ ' + fmtInt(Number(t.totalTwd)) : cur + fmtInt(total);
     var mkt = t.market === 'us' ? '美股' : '台股';
     return '<div class="rec-row"><div><div class="t1">' + esc(dateStr(t.ts)) + '　' + esc(t.sym) + ' ' + cur + num(t.price, t.market === 'us' ? 2 : 1) + ' × ' + fmtQty(t.qty) + ' 股</div>' +
       '<div class="t2">' + esc(mkt) + (t.broker && t.broker !== '-' ? ' · ' + esc(t.broker) : '') + (t.market === 'us' && t.acct ? ' · ' + esc(t.acct) : '') + (t.note ? ' · ' + esc(t.note) : '') + '</div></div>' +
-      '<div style="text-align:right"><div class="amt">' + cur + fmtInt(total) + '</div>' +
+      '<div style="text-align:right"><div class="amt">' + amtText + '</div>' +
       '<button class="del" type="button" onclick="deleteBuyRecord(' + i + ')" title="刪除此筆">✕</button></div></div>';
   }).join('');
 }
@@ -672,12 +708,16 @@ function openEditModal(key) {
     ? '<div class="field"><label>券商</label><select id="edit-broker" onchange="syncEditFields()">' + opts + '</select></div>'
     : '<input type="hidden" id="edit-broker" value="0">';
   var acctField = g.market === 'us'
-    ? '<div class="field"><label>扣款幣別</label><select id="edit-acct"><option value="美金"' + (g.acct === '美金' ? ' selected' : '') + '>美金</option><option value="台幣"' + (g.acct === '台幣' ? ' selected' : '') + '>台幣</option></select><div class="hint">國泰複委託分美金／台幣兩個扣款帳戶，成本幣別不同要分開記。</div></div>'
+    ? '<div class="field"><label>扣款幣別</label><select id="edit-acct" onchange="syncEditAcct()"><option value="美金"' + (g.acct === '美金' ? ' selected' : '') + '>美金</option><option value="台幣"' + (g.acct === '台幣' ? ' selected' : '') + '>台幣</option></select><div class="hint">國泰複委託分美金／台幣兩個扣款帳戶，成本幣別不同要分開記。</div></div>'
     : '<input type="hidden" id="edit-acct" value="台幣">';
+  var twdFields = '<div id="edit-twd-fields" style="display:' + (g.market === 'us' && g.acct === '台幣' ? 'block' : 'none') + '">' +
+    '<div class="field"><label>成交均價（USD，照券商明細填）</label><input id="edit-avgusd" type="number" step="any" min="0" value="' + (avgUsdOf(g.refs[0].p) != null ? esc(avgUsdOf(g.refs[0].p)) : '') + '" placeholder="例如 248.586566"></div>' +
+    '<div class="field"><label>總成本（TWD，照券商明細填）</label><input id="edit-totaltwd" type="number" step="any" min="0" value="' + (totalTwdOf(g.refs[0].p, g.market) != null ? esc(totalTwdOf(g.refs[0].p, g.market)) : '') + '" placeholder="例如 122334"></div>' +
+    '<div class="field"><div class="hint">台幣帳戶：成交均價是 USD、總成本是 TWD，台幣均價會由總成本 ÷ 股數自動算出。不要把 USD 均價當成台幣均價填。</div></div></div>';
   openModal('<h3>修改股數 / 均價</h3><div class="sub">' + esc(g.symbol) + ' ' + esc(g.name || '') + ' · ' + (g.market === 'us' ? '美股' : '台股') + '</div>' +
     brokerField + acctField +
     '<div class="field"><label>股數</label><input id="edit-qty" type="number" step="any" min="0" value="' + esc(g.refs[0].p.qty) + '"></div>' +
-    '<div class="field"><label>均價' + (g.market === 'us' ? '（美金：US$／台幣：NT$）' : '（NT$）') + '</label><input id="edit-cost" type="number" step="any" min="0" value="' + esc(g.refs[0].p.cost) + '"></div>' +
+    '<div class="field"><label>均價' + (g.market === 'us' ? (g.acct === '台幣' ? '（NT$/股，由總成本自動算出）' : '（US$）') : '（NT$）') + '</label><input id="edit-cost" type="number" step="any" min="0" value="' + esc(g.refs[0].p.cost) + '"></div>' + twdFields +
     '<div class="field"><div class="hint">股數跟均價直接改，改完按儲存就好。不用每次扣款都改，想到再改也可以。股數改成 0 會移除這筆持倉。</div></div>' +
     '<div class="modal-actions"><button class="btn light" type="button" onclick="closeModal()">取消</button>' +
     '<button class="btn" type="button" onclick="saveEdit(\'' + esc(g.key) + '\')">確認儲存</button></div>');
@@ -693,6 +733,15 @@ function syncEditFields() {
   document.getElementById('edit-cost').value = ref.p.cost;
   var acctEl = document.getElementById('edit-acct');
   if (acctEl) acctEl.value = acctOf(ref.p, g.market);
+  var au = document.getElementById('edit-avgusd'); if (au) au.value = avgUsdOf(ref.p) != null ? avgUsdOf(ref.p) : '';
+  var tt = document.getElementById('edit-totaltwd'); if (tt) tt.value = totalTwdOf(ref.p, g.market) != null ? totalTwdOf(ref.p, g.market) : '';
+  syncEditAcct();
+}
+function syncEditAcct() {
+  var acctEl = document.getElementById('edit-acct');
+  var twd = document.getElementById('edit-twd-fields');
+  if (!twd) return;
+  twd.style.display = (acctEl && acctEl.value === '台幣') ? 'block' : 'none';
 }
 function saveEdit(key) {
   var g = findGroup(key);
@@ -703,7 +752,18 @@ function saveEdit(key) {
   var qty = parseFloat(modalField('edit-qty'));
   var cost = parseFloat(modalField('edit-cost'));
   if (!Number.isFinite(qty) || qty < 0) { toast('股數格式不正確'); return; }
-  if (!Number.isFinite(cost) || cost < 0) { toast('均價格式不正確'); return; }
+  var acctSel = g.market === 'us' ? modalField('edit-acct') : '台幣';
+  if (g.market === 'us' && acctSel === '台幣' && qty > 0) {
+    var totalTwd = parseFloat(modalField('edit-totaltwd'));
+    var avgUsd = parseFloat(modalField('edit-avgusd'));
+    if (!Number.isFinite(totalTwd) || totalTwd <= 0) { toast('台幣帳戶請填總成本（TWD，照券商明細）'); return; }
+    cost = totalTwd / qty;
+    ref.p.totalTwd = parseFloat(totalTwd.toFixed(2));
+    if (Number.isFinite(avgUsd) && avgUsd > 0) ref.p.avgUsd = parseFloat(avgUsd.toFixed(6)); else delete ref.p.avgUsd;
+  } else if (!(g.market === 'us' && acctSel === '台幣')) {
+    if (!Number.isFinite(cost) || cost < 0) { toast('均價格式不正確'); return; }
+    delete ref.p.totalTwd; delete ref.p.avgUsd;
+  }
   if (qty === 0) {
     if (!window.confirm('股數為 0，將移除「' + displaySym(ref.p) + ' · ' + brokerOf(ref.p) + '」這筆持倉，確定嗎？')) return;
     portfolio[ref.market].splice(ref.index, 1);
@@ -713,7 +773,7 @@ function saveEdit(key) {
   }
   ref.p.qty = parseFloat(qty.toFixed(4));
   ref.p.cost = parseFloat(cost.toFixed(4));
-  if (g.market === 'us') { var acctSel = modalField('edit-acct'); if (acctSel === '美金' || acctSel === '台幣') ref.p.acct = acctSel; }
+  if (g.market === 'us') { if (acctSel === '美金' || acctSel === '台幣') ref.p.acct = acctSel; }
   else ref.p.acct = '台幣';
   savePortfolio(); renderAll(); closeModal();
   toast('已更新 ' + displaySym(ref.p) + '：' + ref.p.qty + ' 股 · 均價 ' + cost);
@@ -813,7 +873,11 @@ function openAddPosition() {
     '<div class="field"><label>成本（每股）</label><input id="add-cost" type="number" step="any" min="0" placeholder="0.00"></div>' +
     '<div class="field"><label>股數</label><input id="add-qty" type="number" step="any" min="0" placeholder="0"></div>' +
     '<div class="field"><label>券商</label><select id="add-broker"><option value="元大">元大</option><option value="國泰" selected>國泰</option><option value="兆豐">兆豐</option></select></div>' +
-    '<div class="field"><label>扣款幣別（美股適用，台股固定台幣）</label><select id="add-acct"><option value="美金" selected>美金</option><option value="台幣">台幣</option></select></div>' +
+    '<div class="field"><label>扣款幣別（美股適用，台股固定台幣）</label><select id="add-acct" onchange="syncAddAcct()"><option value="美金" selected>美金</option><option value="台幣">台幣</option></select></div>' +
+    '<div id="add-twd-fields" style="display:none">' +
+    '<div class="field"><label>成交均價（USD，照券商明細填）</label><input id="add-avgusd" type="number" step="any" min="0" placeholder="例如 248.586566"></div>' +
+    '<div class="field"><label>總成本（TWD，照券商明細填）</label><input id="add-totaltwd" type="number" step="any" min="0" placeholder="例如 122334"></div>' +
+    '<div class="field"><div class="hint">台幣帳戶：成交均價是 USD、總成本是 TWD，台幣均價會由總成本 ÷ 股數自動算出。不要把 USD 均價當成台幣均價填。</div></div></div>' +
     '<div class="modal-actions"><button class="btn light" type="button" onclick="closeModal()">取消</button>' +
     '<button class="btn" type="button" onclick="saveAddPosition()">確認新增</button></div>');
   window._addMarket = 'tw';
@@ -821,6 +885,14 @@ function openAddPosition() {
 function pickAddMarket(btn) {
   window._addMarket = btn.getAttribute('data-mkt');
   btn.parentElement.querySelectorAll('button').forEach(function (b) { b.classList.toggle('active', b === btn); });
+  syncAddAcct();
+}
+function syncAddAcct() {
+  var mkt = window._addMarket || 'tw';
+  var acctEl = document.getElementById('add-acct');
+  var twd = document.getElementById('add-twd-fields');
+  if (!twd) return;
+  twd.style.display = (mkt === 'us' && acctEl && acctEl.value === '台幣') ? 'block' : 'none';
 }
 function saveAddPosition() {
   var market = window._addMarket || 'tw';
@@ -829,20 +901,42 @@ function saveAddPosition() {
   var qty = parseFloat(modalField('add-qty'));
   var broker = (modalField('add-broker') || '').trim() || '國泰';
   var acct = market === 'us' ? (modalField('add-acct') || '美金') : '台幣';
-  if (!symRaw || !Number.isFinite(cost) || cost <= 0 || !Number.isFinite(qty) || qty <= 0) { toast('請填入代號、成本和股數'); return; }
+  var avgUsd = parseFloat(modalField('add-avgusd'));
+  var totalTwd = parseFloat(modalField('add-totaltwd'));
+  if (!symRaw || !Number.isFinite(qty) || qty <= 0) { toast('請填入代號和股數'); return; }
+  if (market === 'us' && acct === '台幣') {
+    if (!Number.isFinite(totalTwd) || totalTwd <= 0) { toast('台幣帳戶請填總成本（TWD，照券商明細）'); return; }
+    cost = parseFloat((totalTwd / qty).toFixed(4));
+  } else if (!Number.isFinite(cost) || cost <= 0) { toast('請填入代號、成本和股數'); return; }
   var fullSym = market === 'tw' ? normTwSym(symRaw) : symRaw;
   var display = fullSym.replace('.TW', '').replace('.TWO', '');
   var existing = (portfolio[market] || []).find(function (p) { return p.sym === fullSym && brokerOf(p) === broker && acctOf(p, market) === acct; });
   if (existing) {
-    var totalQty = Number(existing.qty) + qty;
-    existing.cost = parseFloat((((Number(existing.cost) || 0) * Number(existing.qty) + cost * qty) / totalQty).toFixed(4));
+    var oldQty = Number(existing.qty) || 0;
+    var oldCost = Number(existing.cost) || 0;
+    var oldTotTwd = totalTwdOf(existing, market);
+    var oldAvgUsd = avgUsdOf(existing);
+    var totalQty = oldQty + qty;
+    existing.cost = parseFloat((((oldCost * oldQty) + cost * qty) / totalQty).toFixed(4));
     existing.qty = parseFloat(totalQty.toFixed(4));
-    buyTrades.unshift({ ts: new Date().toISOString(), market: market, sym: display, price: cost, qty: qty, total: cost * qty, broker: broker, note: '加碼買入' });
+    if (market === 'us' && acct === '台幣') {
+      existing.totalTwd = parseFloat(((oldTotTwd != null ? oldTotTwd : oldCost * oldQty) + totalTwd).toFixed(2));
+      existing.cost = parseFloat((existing.totalTwd / totalQty).toFixed(4));
+      if (oldAvgUsd != null && Number.isFinite(avgUsd) && avgUsd > 0) existing.avgUsd = parseFloat(((oldAvgUsd * oldQty + avgUsd * qty) / totalQty).toFixed(6));
+      else if (Number.isFinite(avgUsd) && avgUsd > 0) existing.avgUsd = parseFloat(avgUsd.toFixed(6));
+    }
+    buyTrades.unshift({ ts: new Date().toISOString(), market: market, sym: display, price: (market === 'us' && acct === '台幣' && Number.isFinite(avgUsd) && avgUsd > 0) ? avgUsd : cost, qty: qty, total: (market === 'us' && acct === '台幣') ? totalTwd : cost * qty, broker: broker, acct: acct, note: '加碼買入' });
     saveBuyTrades();
     toast('已合併 ' + display + '，新均價 ' + existing.cost.toFixed(2) + '，共 ' + fmtQty(totalQty) + ' 股');
   } else {
-    portfolio[market].push({ sym: fullSym, displaySym: display, cost: cost, qty: qty, broker: broker, acct: acct, name: '', price: null, lastUpdate: null });
-    buyTrades.unshift({ ts: new Date().toISOString(), market: market, sym: display, price: cost, qty: qty, total: cost * qty, broker: broker, note: '新增持倉' });
+    var sib = priceLookup()[fullSym.toUpperCase()];
+    var newP = { sym: fullSym, displaySym: display, cost: cost, qty: qty, broker: broker, acct: acct, name: sib ? sib.name : '', price: sib ? sib.price : null, prevClose: sib ? sib.prevClose : null, lastUpdatedAt: sib ? sib.lastUpdatedAt : null, lastUpdate: sib ? sib.lastUpdate : null };
+    if (market === 'us' && acct === '台幣') {
+      newP.totalTwd = parseFloat(totalTwd.toFixed(2));
+      if (Number.isFinite(avgUsd) && avgUsd > 0) newP.avgUsd = parseFloat(avgUsd.toFixed(6));
+    }
+    portfolio[market].push(newP);
+    buyTrades.unshift({ ts: new Date().toISOString(), market: market, sym: display, price: (market === 'us' && acct === '台幣' && Number.isFinite(avgUsd) && avgUsd > 0) ? avgUsd : cost, qty: qty, total: (market === 'us' && acct === '台幣') ? totalTwd : cost * qty, broker: broker, acct: acct, totalTwd: (market === 'us' && acct === '台幣') ? parseFloat(totalTwd.toFixed(2)) : undefined, note: '新增持倉' });
     saveBuyTrades();
     toast('已新增 ' + display + '，正在抓取現價…');
   }
@@ -871,7 +965,8 @@ function openBuyRecord() {
     '<div class="field"><label>買入價格</label><input id="br-price" type="number" step="any" min="0" placeholder="0.00"></div>' +
     '<div class="field"><label>股數</label><input id="br-qty" type="number" step="any" min="0" placeholder="0"></div>' +
     '<div class="field"><label>券商</label><select id="br-broker"><option value="元大">元大</option><option value="國泰" selected>國泰</option><option value="兆豐">兆豐</option></select></div>' +
-    '<div class="field"><label>扣款幣別（美股適用，台股固定台幣）</label><select id="br-acct"><option value="美金" selected>美金</option><option value="台幣">台幣</option></select></div>' +
+    '<div class="field"><label>扣款幣別（美股適用，台股固定台幣）</label><select id="br-acct" onchange="syncBuyAcct()"><option value="美金" selected>美金</option><option value="台幣">台幣</option></select></div>' +
+    '<div id="br-twd-fields" style="display:none"><div class="field"><label>總金額（TWD，台幣帳戶實際扣款）</label><input id="br-totaltwd" type="number" step="any" min="0" placeholder="例如 122334"></div><div class="field"><div class="hint">台幣帳戶：買入價格填 USD 均價，總金額填實際扣的 TWD。</div></div></div>' +
     '<div class="field"><label>買入日期</label><input id="br-date" type="date" value="' + dateInputVal() + '"></div>' +
     '<div class="field"><label>備註</label><input id="br-note" type="text" placeholder="買入原因…" autocomplete="off"></div>' +
     '<div class="modal-actions"><button class="btn light" type="button" onclick="closeModal()">取消</button>' +
@@ -881,6 +976,14 @@ function openBuyRecord() {
 function pickBuyMarket(btn) {
   window._buyMarket = btn.getAttribute('data-mkt');
   btn.parentElement.querySelectorAll('button').forEach(function (b) { b.classList.toggle('active', b === btn); });
+  syncBuyAcct();
+}
+function syncBuyAcct() {
+  var mkt = window._buyMarket || 'tw';
+  var acctEl = document.getElementById('br-acct');
+  var twd = document.getElementById('br-twd-fields');
+  if (!twd) return;
+  twd.style.display = (mkt === 'us' && acctEl && acctEl.value === '台幣') ? 'block' : 'none';
 }
 function saveBuyRecord() {
   var market = window._buyMarket || 'tw';
@@ -894,7 +997,11 @@ function saveBuyRecord() {
   if (!sym) { toast('請輸入股票代號'); return; }
   if (!Number.isFinite(price) || price <= 0) { toast('請輸入有效的買入價格'); return; }
   if (!Number.isFinite(qty) || qty <= 0) { toast('請輸入有效的股數'); return; }
-  buyTrades.unshift({ ts: new Date(date + 'T00:00:00').toISOString(), market: market, sym: sym, price: price, qty: qty, total: price * qty, broker: broker, acct: acct, note: note });
+  var brTotalTwd = (market === 'us' && acct === '台幣') ? parseFloat(modalField('br-totaltwd')) : NaN;
+  var brTotal = (Number.isFinite(brTotalTwd) && brTotalTwd > 0) ? brTotalTwd : price * qty;
+  var brRec = { ts: new Date(date + 'T00:00:00').toISOString(), market: market, sym: sym, price: price, qty: qty, total: brTotal, broker: broker, acct: acct, note: note };
+  if (market === 'us' && acct === '台幣' && Number.isFinite(brTotalTwd) && brTotalTwd > 0) { brRec.totalTwd = parseFloat(brTotalTwd.toFixed(2)); brRec.avgUsd = parseFloat(price.toFixed(6)); }
+  buyTrades.unshift(brRec);
   if (buyTrades.length > 500) buyTrades = buyTrades.slice(0, 500);
   saveBuyTrades(); renderBuyRecords(); closeModal();
   toast('已新增 ' + sym + ' 買入紀錄 × ' + fmtQty(qty));
@@ -1129,7 +1236,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 else init();
 
 /* 供測試用的掛鉤（不影響使用） */
-window.SR5 = { state: state, groups: groups, totals: totals, renderAll: renderAll, scrollToTop: scrollToTop, importPortfolioData: importPortfolioData, refreshLive: refreshLive, loadSnapshot: loadSnapshot, getFx: getFx, acctOf: acctOf, costTwdOf: costTwdOf, fmtChip: fmtChip, openEditModal: openEditModal, saveEdit: saveEdit, openSellModal: openSellModal, confirmSell: confirmSell, openAddPosition: openAddPosition, saveAddPosition: saveAddPosition, openBuyRecord: openBuyRecord, openManualSell: openManualSell };
+window.SR5 = { state: state, groups: groups, totals: totals, renderAll: renderAll, scrollToTop: scrollToTop, importPortfolioData: importPortfolioData, refreshLive: refreshLive, loadSnapshot: loadSnapshot, getFx: getFx, acctOf: acctOf, costTwdOf: costTwdOf, totalTwdOf: totalTwdOf, avgUsdOf: avgUsdOf, priceLookup: priceLookup, fmtChip: fmtChip, openEditModal: openEditModal, saveEdit: saveEdit, openSellModal: openSellModal, confirmSell: confirmSell, openAddPosition: openAddPosition, saveAddPosition: saveAddPosition, openBuyRecord: openBuyRecord, saveBuyRecord: saveBuyRecord, openManualSell: openManualSell };
 </script>
 </body>
 </html>
