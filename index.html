@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>StockRadar v5</title>
+<title>StockRadar v5.2</title>
 <style>
   :root{
     --bg:#f7f8fa; --card:#ffffff; --ink:#111827; --text2:#374151; --text3:#6b7280;
@@ -19,7 +19,7 @@
   button{display:inline-flex;align-items:center;justify-content:center;text-align:center}
   input,select,textarea{font-family:inherit;font-size:15px;color:var(--ink)}
   .phone{max-width:720px;margin:0 auto;padding:0 16px 120px}
-  .top{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line);padding:calc(env(safe-area-inset-top,0px) + 12px) 0 14px;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .top{position:static;background:#fff;border-bottom:1px solid var(--line);padding:calc(env(safe-area-inset-top,0px) + 12px) 0 14px;-webkit-backdrop-filter:none;backdrop-filter:none}
   .top-inner{max-width:720px;margin:0 auto;padding:0 16px}
   .row1{display:flex;justify-content:space-between;align-items:center;gap:12px}
   .brand{font-size:20px;font-weight:800;letter-spacing:-.5px}
@@ -31,7 +31,7 @@
   .btn.dark{background:var(--ink);color:#fff}
   .btn.green{background:var(--green);color:#fff}
   .btn.gold{background:#fef3c7;color:#92400e}
-  .btn.small{min-height:44px;padding:8px 14px;font-size:14px;border-radius:12px}
+  .btn.small{min-height:40px;padding:6px 12px;font-size:13px;border-radius:12px}
   .btn.block{width:100%}
   .total-label{font-size:13px;color:var(--text3);margin-top:16px}
   .total-value{font-size:34px;font-weight:800;letter-spacing:-1px;line-height:1.15}
@@ -56,29 +56,29 @@
   .sort-hint{font-size:13px;color:var(--text3)}
   .jump-row{display:flex;gap:8px;margin-top:12px}
   .jump-row .btn{flex:1;min-height:44px;font-size:14px;border-radius:12px}
-  .section{margin-top:18px;font-size:13px;color:var(--text3);display:flex;justify-content:space-between;align-items:center;scroll-margin-top:170px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:12px}
+  .section{margin-top:14px;font-size:13px;color:var(--text3);display:flex;justify-content:space-between;align-items:center;scroll-margin-top:12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:8px}
   .card-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
-  .sym{font-size:19px;font-weight:800}
-  .name{font-size:13px;color:var(--text3);margin-top:2px}
-  .price{font-size:19px;font-weight:800;text-align:right;white-space:nowrap}
-  .price-sub{font-size:13px;text-align:right;margin-top:2px;font-weight:700}
-  .broker-row{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
-  .broker-pill{background:var(--blue-bg);color:var(--blue);font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px}
+  .sym{font-size:17px;font-weight:800}
+  .name{font-size:12px;color:var(--text3);margin-top:1px}
+  .price{font-size:17px;font-weight:800;text-align:right;white-space:nowrap}
+  .price-sub{font-size:12px;text-align:right;margin-top:1px;font-weight:700}
+  .broker-row{display:flex;align-items:center;gap:6px;margin-top:8px;flex-wrap:wrap}
+  .broker-pill{background:var(--blue-bg);color:var(--blue);font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
   .broker-pill button{all:unset;cursor:pointer}
-  .edit-btn{margin-left:auto;min-height:44px;padding:8px 16px;border-radius:999px;border:none;background:var(--light);font-size:14px;font-weight:700;color:var(--ink)}
-  .meta{margin-top:14px;padding-top:14px;border-top:1px solid var(--light);font-size:14px;color:var(--text2)}
+  .edit-btn{margin-left:auto;min-height:40px;padding:6px 12px;border-radius:999px;border:none;background:var(--light);font-size:13px;font-weight:700;color:var(--ink)}
+  .meta{margin-top:10px;padding-top:10px;border-top:1px solid var(--light);font-size:13px;color:var(--text2)}
   .meta-row{display:flex;justify-content:space-between;gap:10px;margin-top:2px}
   .meta-row b{color:var(--ink)}
-  .ret{font-size:17px;font-weight:800}
-  .actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .ret{font-size:15px;font-weight:800}
+  .actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
   .actions .btn{flex:1;min-width:100px}
   .note{background:var(--blue-bg);border-radius:14px;padding:14px 16px;margin-top:16px;font-size:13px;line-height:1.7;color:#1e40af}
   .note b{font-size:14px}
   .note.warn{background:#fffbeb;color:#92400e}
   .rec-head{display:flex;justify-content:space-between;align-items:center;margin-top:28px}
   .rec-head h2{font-size:19px;font-weight:800}
-  .rec-head{scroll-margin-top:170px}
+  .rec-head{scroll-margin-top:12px}
   .rec-list{margin-top:4px}
   .rec-row{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:10px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
   .rec-row .t1{font-size:15px;font-weight:700}
@@ -88,6 +88,8 @@
   .empty{padding:22px;text-align:center;color:var(--text3);font-size:14px}
   .bottom{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:720px;background:#fff;border-top:1px solid var(--line);display:flex;padding:12px 16px calc(12px + env(safe-area-inset-bottom));gap:10px}
   .bottom .btn{flex:1;min-height:54px;font-size:16px;border-radius:14px}
+  .to-top{position:fixed;right:16px;bottom:calc(104px + env(safe-area-inset-bottom,0px));min-width:56px;height:56px;padding:0 14px;border-radius:999px;border:none;background:var(--ink);color:#fff;font-size:15px;font-weight:700;z-index:200;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+  .to-top.show{opacity:1;pointer-events:auto;transform:translateY(0)}
   .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:999;align-items:flex-end;justify-content:center}
   .modal-overlay.open{display:flex}
   .modal{background:#fff;border-radius:20px 20px 0 0;width:100%;max-width:720px;max-height:88vh;overflow:auto;padding:22px 20px calc(20px + env(safe-area-inset-bottom))}
@@ -118,7 +120,7 @@
   <div class="top-inner">
     <div class="row1">
       <div>
-        <div class="brand">StockRadar <span>v5.1</span></div>
+        <div class="brand">StockRadar <span>v5.2</span></div>
         <div class="date" id="today-line">免費即時報價 · Yahoo</div>
       </div>
       <div style="display:flex;gap:8px">
@@ -188,6 +190,7 @@
   <button class="btn light" id="add-position-btn" type="button">＋ 新增持倉</button>
   <button class="btn" id="export-btn" type="button">匯出 JSON</button>
 </div>
+<button class="to-top" id="to-top-btn" type="button" aria-label="回到頂部">回到頂部</button>
 
 <input type="file" id="import-file" accept=".json" style="display:none">
 <div class="modal-overlay" id="modal-overlay"><div class="modal" id="modal-box"></div></div>
@@ -1076,6 +1079,13 @@ function bindEvents() {
     importBtn.addEventListener('click', function () { importFile.click(); });
     importFile.addEventListener('change', importPortfolio);
   }
+  var toTopBtn = document.getElementById('to-top-btn');
+  if (toTopBtn) {
+    toTopBtn.addEventListener('click', scrollToTop);
+    var onScrollTop = function () { if (window.scrollY > 400) toTopBtn.classList.add('show'); else toTopBtn.classList.remove('show'); };
+    window.addEventListener('scroll', onScrollTop, { passive: true });
+    onScrollTop();
+  }
   var recordsBtn = document.getElementById('records-btn');
   if (recordsBtn) recordsBtn.addEventListener('click', function () { var el = document.getElementById('buy-records-section'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   document.querySelectorAll('[data-jump]').forEach(function (btn) {
@@ -1096,6 +1106,7 @@ function bindEvents() {
   var today = document.getElementById('today-line');
   if (today) today.textContent = new Date().toLocaleDateString('zh-TW', { year: 'numeric', month: '2-digit', day: '2-digit' }) + ' · 免費即時報價 · Yahoo';
 }
+function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
 function fmtQty(q) {
   var v = Number(q) || 0;
   if (Number.isInteger(v)) return v.toLocaleString('zh-TW');
@@ -1118,7 +1129,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 else init();
 
 /* 供測試用的掛鉤（不影響使用） */
-window.SR5 = { state: state, groups: groups, totals: totals, renderAll: renderAll, importPortfolioData: importPortfolioData, refreshLive: refreshLive, loadSnapshot: loadSnapshot, getFx: getFx, acctOf: acctOf, costTwdOf: costTwdOf, fmtChip: fmtChip, openEditModal: openEditModal, saveEdit: saveEdit, openSellModal: openSellModal, confirmSell: confirmSell, openAddPosition: openAddPosition, saveAddPosition: saveAddPosition, openBuyRecord: openBuyRecord, openManualSell: openManualSell };
+window.SR5 = { state: state, groups: groups, totals: totals, renderAll: renderAll, scrollToTop: scrollToTop, importPortfolioData: importPortfolioData, refreshLive: refreshLive, loadSnapshot: loadSnapshot, getFx: getFx, acctOf: acctOf, costTwdOf: costTwdOf, fmtChip: fmtChip, openEditModal: openEditModal, saveEdit: saveEdit, openSellModal: openSellModal, confirmSell: confirmSell, openAddPosition: openAddPosition, saveAddPosition: saveAddPosition, openBuyRecord: openBuyRecord, openManualSell: openManualSell };
 </script>
 </body>
 </html>
