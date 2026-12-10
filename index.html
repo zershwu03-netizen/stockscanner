@@ -2,7 +2,7 @@
 <html lang="zh-TW">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>StockRadar v5</title>
 <style>
   :root{
@@ -11,98 +11,102 @@
     --green:#059669; --red:#dc2626; --gold:#d97706; --light:#f3f4f6;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{-webkit-text-size-adjust:100%}
-  body{font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.5}
+  html{-webkit-text-size-adjust:100%;touch-action:manipulation}
+  html,body{touch-action:manipulation}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5}
   button{font-family:inherit;cursor:pointer}
   /* 所有按鈕文字一律水平置中、垂直中央對齊 */
   button{display:inline-flex;align-items:center;justify-content:center;text-align:center}
-  input,select,textarea{font-family:inherit;font-size:17px;color:var(--ink)}
+  input,select,textarea{font-family:inherit;font-size:15px;color:var(--ink)}
   .phone{max-width:720px;margin:0 auto;padding:0 16px 120px}
-  .top{background:#fff;border-bottom:1px solid var(--line);padding:20px 0 16px}
+  .top{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line);padding:calc(env(safe-area-inset-top,0px) + 12px) 0 14px;-webkit-backdrop-filter:none;backdrop-filter:none}
   .top-inner{max-width:720px;margin:0 auto;padding:0 16px}
   .row1{display:flex;justify-content:space-between;align-items:center;gap:12px}
-  .brand{font-size:24px;font-weight:800;letter-spacing:-.5px}
+  .brand{font-size:20px;font-weight:800;letter-spacing:-.5px}
   .brand span{color:var(--blue)}
-  .date{font-size:14px;color:var(--text3);margin-top:2px}
-  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 18px;border-radius:999px;border:1px solid transparent;font-size:17px;font-weight:700;background:var(--blue);color:#fff}
+  .date{font-size:12px;color:var(--text3);margin-top:2px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 18px;border-radius:999px;border:1px solid transparent;font-size:15px;font-weight:700;background:var(--blue);color:#fff}
   .btn.ghost{background:#fff;border-color:var(--line2);color:var(--text2)}
   .btn.light{background:var(--light);color:var(--ink)}
   .btn.dark{background:var(--ink);color:#fff}
   .btn.green{background:var(--green);color:#fff}
   .btn.gold{background:#fef3c7;color:#92400e}
-  .btn.small{min-height:44px;padding:8px 14px;font-size:16px;border-radius:12px}
+  .btn.small{min-height:44px;padding:8px 14px;font-size:14px;border-radius:12px}
   .btn.block{width:100%}
-  .total-label{font-size:15px;color:var(--text3);margin-top:18px}
-  .total-value{font-size:42px;font-weight:800;letter-spacing:-1px;line-height:1.15}
-  .total-sub{font-size:16px;margin-top:4px;color:var(--green);font-weight:700}
+  .total-label{font-size:13px;color:var(--text3);margin-top:16px}
+  .total-value{font-size:34px;font-weight:800;letter-spacing:-1px;line-height:1.15}
+  .total-sub{font-size:14px;margin-top:4px;color:var(--green);font-weight:700}
   .total-sub b{color:var(--ink);font-weight:500}
   .chips{display:flex;gap:8px;margin-top:16px}
   .chip{flex:1;background:var(--light);border-radius:14px;padding:10px 6px;text-align:center;min-width:0}
-  .chip .l{font-size:13px;color:var(--text3)}
-  .chip .v{font-size:17px;font-weight:800;margin-top:2px;white-space:nowrap}
-  .chip .s{font-size:13px;margin-top:1px;font-weight:700}
+  .chip .l{font-size:12px;color:var(--text3)}
+  .chip .v{font-size:14px;font-weight:800;margin-top:2px;line-height:1.25;overflow-wrap:anywhere}
+  .chip .s{font-size:12px;margin-top:1px;font-weight:700}
   .up{color:var(--green)} .down{color:var(--red)}
-  .status{font-size:13px;color:var(--text3);margin-top:10px}
+  .status{font-size:12px;color:var(--text3);margin-top:10px}
   .tabs{display:flex;gap:8px;margin-top:18px}
-  .tab{flex:1;min-height:52px;border-radius:14px;border:1px solid var(--line2);background:#fff;font-size:18px;font-weight:700;color:var(--text2)}
+  .tab{flex:1;min-height:48px;border-radius:14px;border:1px solid var(--line2);background:#fff;font-size:16px;font-weight:700;color:var(--text2)}
   .tab.active{background:var(--ink);color:#fff;border-color:var(--ink)}
-  .search{margin-top:14px;width:100%;background:#fff;border:1px solid var(--line2);border-radius:14px;padding:14px 16px;font-size:17px;outline:none}
+  .search{margin-top:12px;width:100%;background:#fff;border:1px solid var(--line2);border-radius:14px;padding:12px 14px;font-size:15px;outline:none}
   .search:focus{border-color:var(--blue)}
   .sortbar{display:flex;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap}
-  .sortbar .label{font-size:18px;font-weight:700}
-  .sort-btn{min-width:96px;min-height:48px;border-radius:999px;border:1px solid var(--line2);background:#fff;font-size:17px;font-weight:700;color:var(--text2);padding:10px 18px}
+  .sortbar .label{font-size:16px;font-weight:700}
+  .sort-btn{min-width:96px;min-height:44px;border-radius:999px;border:1px solid var(--line2);background:#fff;font-size:15px;font-weight:700;color:var(--text2);padding:8px 18px}
   .sort-btn.active{background:var(--blue);border-color:var(--blue);color:#fff}
-  .sort-hint{font-size:15px;color:var(--text3)}
-  .section{margin-top:20px;font-size:15px;color:var(--text3);display:flex;justify-content:space-between;align-items:center}
+  .sort-hint{font-size:13px;color:var(--text3)}
+  .jump-row{display:flex;gap:8px;margin-top:12px}
+  .jump-row .btn{flex:1;min-height:44px;font-size:14px;border-radius:12px}
+  .section{margin-top:18px;font-size:13px;color:var(--text3);display:flex;justify-content:space-between;align-items:center;scroll-margin-top:170px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:12px}
   .card-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
-  .sym{font-size:22px;font-weight:800}
-  .name{font-size:15px;color:var(--text3);margin-top:2px}
-  .price{font-size:22px;font-weight:800;text-align:right;white-space:nowrap}
-  .price-sub{font-size:15px;text-align:right;margin-top:2px;font-weight:700}
+  .sym{font-size:19px;font-weight:800}
+  .name{font-size:13px;color:var(--text3);margin-top:2px}
+  .price{font-size:19px;font-weight:800;text-align:right;white-space:nowrap}
+  .price-sub{font-size:13px;text-align:right;margin-top:2px;font-weight:700}
   .broker-row{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
-  .broker-pill{background:var(--blue-bg);color:var(--blue);font-size:15px;font-weight:700;padding:6px 12px;border-radius:999px}
+  .broker-pill{background:var(--blue-bg);color:var(--blue);font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px}
   .broker-pill button{all:unset;cursor:pointer}
-  .edit-btn{margin-left:auto;min-height:44px;padding:8px 16px;border-radius:999px;border:none;background:var(--light);font-size:16px;font-weight:700;color:var(--ink)}
-  .meta{margin-top:14px;padding-top:14px;border-top:1px solid var(--light);font-size:16px;color:var(--text2)}
+  .edit-btn{margin-left:auto;min-height:44px;padding:8px 16px;border-radius:999px;border:none;background:var(--light);font-size:14px;font-weight:700;color:var(--ink)}
+  .meta{margin-top:14px;padding-top:14px;border-top:1px solid var(--light);font-size:14px;color:var(--text2)}
   .meta-row{display:flex;justify-content:space-between;gap:10px;margin-top:2px}
   .meta-row b{color:var(--ink)}
-  .ret{font-size:19px;font-weight:800}
+  .ret{font-size:17px;font-weight:800}
   .actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
   .actions .btn{flex:1;min-width:100px}
-  .note{background:var(--blue-bg);border-radius:14px;padding:14px 16px;margin-top:16px;font-size:15px;line-height:1.7;color:#1e40af}
-  .note b{font-size:16px}
+  .note{background:var(--blue-bg);border-radius:14px;padding:14px 16px;margin-top:16px;font-size:13px;line-height:1.7;color:#1e40af}
+  .note b{font-size:14px}
   .note.warn{background:#fffbeb;color:#92400e}
   .rec-head{display:flex;justify-content:space-between;align-items:center;margin-top:28px}
-  .rec-head h2{font-size:22px;font-weight:800}
+  .rec-head h2{font-size:19px;font-weight:800}
+  .rec-head{scroll-margin-top:170px}
   .rec-list{margin-top:4px}
   .rec-row{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:10px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
-  .rec-row .t1{font-size:17px;font-weight:700}
-  .rec-row .t2{font-size:15px;color:var(--text3);margin-top:2px}
-  .rec-row .amt{font-size:17px;font-weight:800;white-space:nowrap}
-  .rec-row .del{background:none;border:none;color:var(--text3);font-size:20px;padding:4px 8px;min-height:40px;min-width:40px}
-  .empty{padding:22px;text-align:center;color:var(--text3);font-size:16px}
+  .rec-row .t1{font-size:15px;font-weight:700}
+  .rec-row .t2{font-size:13px;color:var(--text3);margin-top:2px}
+  .rec-row .amt{font-size:15px;font-weight:800;white-space:nowrap}
+  .rec-row .del{background:none;border:none;color:var(--text3);font-size:18px;padding:4px 8px;min-height:40px;min-width:40px}
+  .empty{padding:22px;text-align:center;color:var(--text3);font-size:14px}
   .bottom{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:720px;background:#fff;border-top:1px solid var(--line);display:flex;padding:12px 16px calc(12px + env(safe-area-inset-bottom));gap:10px}
-  .bottom .btn{flex:1;min-height:54px;font-size:18px;border-radius:14px}
+  .bottom .btn{flex:1;min-height:54px;font-size:16px;border-radius:14px}
   .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:999;align-items:flex-end;justify-content:center}
   .modal-overlay.open{display:flex}
   .modal{background:#fff;border-radius:20px 20px 0 0;width:100%;max-width:720px;max-height:88vh;overflow:auto;padding:22px 20px calc(20px + env(safe-area-inset-bottom))}
-  .modal h3{font-size:22px;font-weight:800}
-  .modal .sub{font-size:15px;color:var(--text3);margin-top:4px}
+  .modal h3{font-size:19px;font-weight:800}
+  .modal .sub{font-size:13px;color:var(--text3);margin-top:4px}
   .field{margin-top:16px}
-  .field label{display:block;font-size:15px;color:var(--text3);font-weight:700;margin-bottom:6px}
-  .field input,.field select,.field textarea{width:100%;border:1px solid var(--line2);border-radius:12px;padding:14px;font-size:18px;outline:none;background:#fff}
+  .field label{display:block;font-size:13px;color:var(--text3);font-weight:700;margin-bottom:6px}
+  .field input,.field select,.field textarea{width:100%;border:1px solid var(--line2);border-radius:12px;padding:12px;font-size:16px;outline:none;background:#fff}
   .field input:focus,.field select:focus{border-color:var(--blue)}
-  .field .hint{font-size:14px;color:var(--text3);margin-top:6px}
+  .field .hint{font-size:12px;color:var(--text3);margin-top:6px}
   .modal-actions{display:flex;gap:10px;margin-top:22px}
-  .modal-actions .btn{flex:1;min-height:54px;font-size:18px;border-radius:14px}
-  .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-size:16px;font-weight:700;opacity:0;pointer-events:none;transition:all .25s;z-index:1000;max-width:90vw;text-align:center}
+  .modal-actions .btn{flex:1;min-height:54px;font-size:16px;border-radius:14px}
+  .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:700;opacity:0;pointer-events:none;transition:all .25s;z-index:1000;max-width:90vw;text-align:center}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
   .seg{display:flex;gap:8px}
-  .seg button{flex:1;min-height:50px;border-radius:12px;border:1px solid var(--line2);background:#fff;font-size:17px;font-weight:700;color:var(--text2)}
+  .seg button{flex:1;min-height:48px;border-radius:12px;border:1px solid var(--line2);background:#fff;font-size:15px;font-weight:700;color:var(--text2)}
   .seg button.active{background:var(--ink);color:#fff;border-color:var(--ink)}
-  .preview{background:var(--light);border-radius:12px;padding:14px 16px;margin-top:16px;font-size:16px;line-height:1.8}
-  .preview b{font-size:18px}
+  .preview{background:var(--light);border-radius:12px;padding:14px 16px;margin-top:16px;font-size:14px;line-height:1.8}
+  .preview b{font-size:16px}
   @media (min-width:721px){
     .modal-overlay{align-items:center;padding:24px}
     .modal{border-radius:20px}
@@ -114,11 +118,12 @@
   <div class="top-inner">
     <div class="row1">
       <div>
-        <div class="brand">StockRadar <span>v5</span></div>
+        <div class="brand">StockRadar <span>v5.1</span></div>
         <div class="date" id="today-line">免費即時報價 · Yahoo</div>
       </div>
       <div style="display:flex;gap:8px">
         <button class="btn ghost small" id="import-btn" type="button">還原</button>
+        <button class="btn ghost small" id="records-btn" type="button">紀錄</button>
         <button class="btn" id="refresh-btn" type="button">更新</button>
       </div>
     </div>
@@ -147,25 +152,31 @@
     <button class="sort-btn" type="button" data-sort="pnl">損益</button>
     <span class="sort-hint" id="sort-hint">依市值大到小</span>
   </div>
-  <div class="section"><span>持倉 · 依券商分開記</span><span id="holdings-count"></span></div>
+  <div class="jump-row">
+    <button class="btn light" type="button" data-jump="holdings-section">持倉</button>
+    <button class="btn light" type="button" data-jump="buy-records-section">購買紀錄</button>
+    <button class="btn light" type="button" data-jump="sell-records-section">賣出紀錄</button>
+  </div>
+  <div class="section" id="holdings-section"><span>持倉 · 依券商分開記</span><span id="holdings-count"></span></div>
   <div id="holdings-list"></div>
+  <div class="note warn"><b>國泰複委託分帳戶</b><br>同一檔分美金／台幣扣款時，成本幣別不同不能合併：先用「修改股數」把原本那筆改成美金帳戶的股數，再新增一筆同檔、扣款幣別選「台幣」的持倉，兩邊成本分開記。</div>
 
   <div class="note" id="quote-note"><b>報價說明</b><br>先讀取排程報價（quotes.json），再由瀏覽器直接向 Yahoo 免費抓即時價，每 60 秒更新一次；連不上時保留舊價，不用另外付費。</div>
 
-  <div class="rec-head"><h2>購買紀錄</h2><button class="btn green small" id="buy-add-btn" type="button">＋ 新增</button></div>
+  <div class="rec-head" id="buy-records-section"><h2>購買紀錄</h2><button class="btn green small" id="buy-add-btn" type="button">＋ 新增</button></div>
   <div class="rec-list" id="buy-records-list"></div>
 
-  <div class="rec-head"><h2>賣出紀錄（已實現損益）</h2></div>
+  <div class="rec-head" id="sell-records-section"><h2>賣出紀錄（已實現損益）</h2></div>
   <div class="card" style="margin-top:10px">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-      <span style="font-size:17px">已實現損益總和：<b id="realized-total">—</b></span>
+      <span style="font-size:15px">已實現損益總和：<b id="realized-total">—</b></span>
       <span style="display:flex;gap:8px">
         <button class="btn small" id="manual-sell-btn" type="button" style="background:var(--blue-bg);color:var(--blue)">＋ 補登</button>
         <button class="btn small gold" id="history-adj-btn" type="button">歷史調整</button>
         <button class="btn small light" id="clear-sell-btn" type="button">清除</button>
       </span>
     </div>
-    <div style="font-size:15px;color:var(--text3);margin-top:8px" id="realized-month">—</div>
+    <div style="font-size:13px;color:var(--text3);margin-top:8px" id="realized-month">—</div>
   </div>
   <div class="rec-list" id="sell-records-list"></div>
 
@@ -245,6 +256,25 @@ var ZH_NAMES = {
 };
 function zhName(sym) { return ZH_NAMES[String(sym || '').toUpperCase()] || ''; }
 function brokerOf(p) { var b = String(p.broker || '').trim(); return (b && b !== '-') ? b : '未指定'; }
+/* 扣款幣別 acct：美股預設「美金」，台股一律「台幣」。舊資料缺此欄位時依市場補預設值。 */
+function acctOf(p, market) {
+  var a = String(p && p.acct || '').trim();
+  if (a === '美金' || a === 'USD' || a === 'usd') return '美金';
+  if (a === '台幣' || a === 'TWD' || a === 'twd') return '台幣';
+  return market === 'us' ? '美金' : '台幣';
+}
+function costTwdOf(p, market) {
+  var c = (Number(p.cost) || 0) * (Number(p.qty) || 0);
+  if (market === 'us' && acctOf(p, market) === '台幣') return c;
+  if (market === 'us') return c * getFx();
+  return c;
+}
+/* chip 專用：超過一百萬只顯示萬，避免在手機上跑出版面 */
+function fmtChip(prefix, value) {
+  var v = Number(value) || 0;
+  if (v >= 1000000) return prefix + (v / 10000).toFixed(1).replace(/\.0$/, '') + '萬';
+  return prefix + fmtInt(v);
+}
 function dateStr(ts) {
   var d = new Date(ts);
   if (isNaN(d.getTime())) return '-';
@@ -406,13 +436,15 @@ function groups() {
   ['tw', 'us'].forEach(function (market) {
     (portfolio[market] || []).forEach(function (p, index) {
       var sym = displaySym(p);
-      var key = market + '|' + sym;
-      if (!map[key]) map[key] = { key: key, market: market, symbol: sym, name: p.name || '', refs: [], qty: 0, cost: 0, price: null, prevClose: null, updated: 0 };
+      var acct = acctOf(p, market);
+      var key = market + '|' + sym + '|' + acct;
+      if (!map[key]) map[key] = { key: key, market: market, symbol: sym, acct: acct, name: p.name || '', refs: [], qty: 0, cost: 0, costTwd: 0, price: null, prevClose: null, updated: 0 };
       var g = map[key];
       var qty = Number(p.qty) || 0;
       g.refs.push({ market: market, index: index, p: p });
       g.qty += qty;
       g.cost += (Number(p.cost) || 0) * qty;
+      g.costTwd += costTwdOf(p, market);
       if (!g.name && p.name) g.name = p.name;
       if (g.price == null && good(p.price)) { g.price = Number(p.price); g.prevClose = Number(p.prevClose) || null; }
       var up = Number(p.lastUpdatedAt) || 0;
@@ -425,10 +457,11 @@ function groups() {
     var fx = g.market === 'us' ? getFx() : 1;
     g.avg = g.qty ? g.cost / g.qty : 0;
     g.value = good(g.price) ? g.price * g.qty : null;
-    g.pnl = g.value == null ? null : g.value - g.cost;
-    g.pct = (g.pnl == null || !g.cost) ? null : g.pnl / g.cost * 100;
     g.valueTwd = g.value == null ? null : g.value * fx;
-    g.pnlTwd = g.pnl == null ? null : g.pnl * fx;
+    /* 台幣扣款的美股：成本已是台幣，損益用台幣算；美金扣款：損益先算美金再換台幣 */
+    g.pnlTwd = g.valueTwd == null ? null : g.valueTwd - g.costTwd;
+    g.pnl = g.market === 'us' && g.acct === '台幣' ? (g.pnlTwd == null ? null : g.pnlTwd / fx) : (g.value == null ? null : g.value - g.cost);
+    g.pct = (g.pnlTwd == null || !g.costTwd) ? null : g.pnlTwd / g.costTwd * 100;
     g.brokers = g.refs.map(function (r) { return brokerOf(r.p); });
     return g;
   });
@@ -452,24 +485,26 @@ function filteredGroups() {
 function totals() {
   var fx = getFx();
   var twValue = 0, twCost = 0, usValueUsd = 0, usCostUsd = 0, totalValue = 0, totalCost = 0, pricedCost = 0, count = 0, missing = 0;
+  var usCostTwd = 0, usValueTwd = 0;
   ['tw', 'us'].forEach(function (market) {
     (portfolio[market] || []).forEach(function (p) {
       count++;
       var cost = (Number(p.cost) || 0) * (Number(p.qty) || 0);
-      if (market === 'us') { usCostUsd += cost; } else { twCost += cost; }
+      var costTwd = costTwdOf(p, market);
+      if (market === 'us') { usCostUsd += cost; usCostTwd += costTwd; } else { twCost += cost; }
       if (good(p.price)) {
         var value = Number(p.price) * (Number(p.qty) || 0);
-        pricedCost += cost * (market === 'us' ? fx : 1);
+        pricedCost += costTwd;
         totalValue += value * (market === 'us' ? fx : 1);
-        totalCost += cost * (market === 'us' ? fx : 1);
-        if (market === 'us') usValueUsd += value; else twValue += value;
-      } else { missing++; totalCost += cost * (market === 'us' ? fx : 1); }
+        totalCost += costTwd;
+        if (market === 'us') { usValueUsd += value; usValueTwd += value * fx; } else twValue += value;
+      } else { missing++; totalCost += costTwd; }
     });
   });
   var pnl = totalValue - pricedCost;
   var pct = pricedCost ? pnl / pricedCost * 100 : null;
   var twPnl = twValue - twCost, twPct = twCost ? twPnl / twCost * 100 : null;
-  var usPnl = usValueUsd - usCostUsd, usPct = usCostUsd ? usPnl / usCostUsd * 100 : null;
+  var usPnlTwd = usValueTwd - usCostTwd, usPct = usCostTwd ? usPnlTwd / usCostTwd * 100 : null;
   return { totalValue: totalValue, totalCost: totalCost, pnl: pnl, pct: pct, count: count, missing: missing, twValue: twValue, twPct: twPct, usValueUsd: usValueUsd, usPct: usPct };
 }
 function renderSummary() {
@@ -483,10 +518,10 @@ function renderSummary() {
       (t.pct == null ? '—' : (t.pct >= 0 ? '+' : '') + t.pct.toFixed(1) + '%') + ' · ' + t.count + ' 筆持倉</b>' +
       (t.missing ? ' · ' + t.missing + ' 檔缺報價' : '');
   }
-  var ctv = document.getElementById('chip-tw-value'); if (ctv) ctv.textContent = 'NT$ ' + fmtInt(t.twValue);
+  var ctv = document.getElementById('chip-tw-value'); if (ctv) ctv.textContent = fmtChip('NT$ ', t.twValue);
   var ctp = document.getElementById('chip-tw-pct');
   if (ctp) { ctp.textContent = t.twPct == null ? '—' : (t.twPct >= 0 ? '+' : '') + t.twPct.toFixed(1) + '%'; ctp.className = 's ' + (t.twPct >= 0 ? 'up' : 'down'); }
-  var cuv = document.getElementById('chip-us-value'); if (cuv) cuv.textContent = 'US$ ' + fmtInt(t.usValueUsd);
+  var cuv = document.getElementById('chip-us-value'); if (cuv) cuv.textContent = fmtChip('US$ ', t.usValueUsd);
   var cup = document.getElementById('chip-us-pct');
   if (cup) { cup.textContent = t.usPct == null ? '—' : (t.usPct >= 0 ? '+' : '') + t.usPct.toFixed(1) + '%'; cup.className = 's ' + (t.usPct >= 0 ? 'up' : 'down'); }
   var cfx = document.getElementById('chip-fx'); if (cfx) cfx.textContent = getFx().toFixed(2);
@@ -508,9 +543,9 @@ function cardHtml(g) {
     priceSub = '<div class="price-sub" style="color:var(--text3)">更新 ' + new Date(g.updated).toLocaleString('zh-TW', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }) + '</div>';
   }
   var pills = g.refs.map(function (r) {
-    return '<span class="broker-pill">' + esc(brokerOf(r.p)) + ' · ' + fmtQty(r.p.qty) + ' 股</span>';
+    return '<span class="broker-pill">' + esc(brokerOf(r.p)) + (g.market === 'us' ? ' · ' + esc(acctOf(r.p, g.market)) : '') + ' · ' + fmtQty(r.p.qty) + ' 股</span>';
   }).join('');
-  var costText = g.refs.map(function (r) { return cur + num(r.p.cost, dp); }).join(' / ');
+  var costText = g.refs.map(function (r) { return g.market === 'us' ? (acctOf(r.p, g.market) === '台幣' ? 'NT$' + num(r.p.cost, 0) : '$' + num(r.p.cost, dp)) : num(r.p.cost, dp); }).join(' / ');
   var valueText = g.value == null ? '—' : (g.market === 'us'
     ? 'US$ ' + fmtInt(g.value) + ' / NT$ ' + fmtInt(g.valueTwd)
     : 'NT$ ' + fmtInt(g.value));
@@ -551,7 +586,7 @@ function renderBuyRecords() {
     var total = (Number(t.total) || 0) || (Number(t.price) || 0) * (Number(t.qty) || 0);
     var mkt = t.market === 'us' ? '美股' : '台股';
     return '<div class="rec-row"><div><div class="t1">' + esc(dateStr(t.ts)) + '　' + esc(t.sym) + ' ' + cur + num(t.price, t.market === 'us' ? 2 : 1) + ' × ' + fmtQty(t.qty) + ' 股</div>' +
-      '<div class="t2">' + esc(mkt) + (t.broker && t.broker !== '-' ? ' · ' + esc(t.broker) : '') + (t.note ? ' · ' + esc(t.note) : '') + '</div></div>' +
+      '<div class="t2">' + esc(mkt) + (t.broker && t.broker !== '-' ? ' · ' + esc(t.broker) : '') + (t.market === 'us' && t.acct ? ' · ' + esc(t.acct) : '') + (t.note ? ' · ' + esc(t.note) : '') + '</div></div>' +
       '<div style="text-align:right"><div class="amt">' + cur + fmtInt(total) + '</div>' +
       '<button class="del" type="button" onclick="deleteBuyRecord(' + i + ')" title="刪除此筆">✕</button></div></div>';
   }).join('');
@@ -585,7 +620,7 @@ function renderSellRecords() {
     var mkt = t.market === 'us' ? '美股' : '台股';
     var detail;
     if (t.isAdj) detail = esc(t.broker || t.note || '歷史損益調整');
-    else detail = '賣出 ' + fmtQty(t.soldQty) + ' 股 @ ' + (t.market === 'us' ? '$' : '') + num(t.sellPrice, t.market === 'us' ? 2 : 1) + ' · 成本 ' + (t.market === 'us' ? '$' : '') + num(t.cost, t.market === 'us' ? 2 : 1);
+    else detail = '賣出 ' + fmtQty(t.soldQty) + ' 股 @ ' + (t.market === 'us' ? '$' : '') + num(t.sellPrice, t.market === 'us' ? 2 : 1) + ' · 成本 ' + (t.market === 'us' ? (t.acct === '台幣' ? 'NT$' : '$') : '') + num(t.cost, t.market === 'us' ? 2 : 1) + (t.market === 'us' && t.acct ? ' · ' + esc(t.acct) : '');
     return '<div class="rec-row"><div><div class="t1">' + esc(dateStr(t.ts)) + '　' + esc(t.sym) + badge + '</div>' +
       '<div class="t2">' + esc(mkt) + ' · ' + detail + (t.note ? ' · ' + esc(t.note) : '') + '</div></div>' +
       '<div style="text-align:right"><div class="amt ' + (v >= 0 ? 'up' : 'down') + '">' + (v >= 0 ? '+' : '-') + 'NT$ ' + fmtMoney(v) + '</div>' +
@@ -611,8 +646,8 @@ function closeModal() { if (overlay) overlay.classList.remove('open'); }
 function modalField(id) { var el = document.getElementById(id); return el ? el.value : ''; }
 function findGroup(key) {
   var parts = String(key || '').split('|');
-  var market = parts[0], sym = parts[1];
-  var g = groups().find(function (x) { return x.market === market && x.symbol === sym; });
+  var market = parts[0], sym = parts[1], acct = parts[2];
+  var g = groups().find(function (x) { return x.market === market && x.symbol === sym && (!acct || x.acct === acct); });
   return g || null;
 }
 function normTwSym(sym) {
@@ -628,15 +663,18 @@ function openEditModal(key) {
   var g = findGroup(key);
   if (!g) return;
   var opts = g.refs.map(function (r, i) {
-    return '<option value="' + i + '">' + esc(brokerOf(r.p)) + ' · ' + fmtQty(r.p.qty) + ' 股 · 均價 ' + (g.market === 'us' ? '$' : '') + num(r.p.cost, g.market === 'tw' ? 1 : 2) + '</option>';
+    return '<option value="' + i + '">' + esc(brokerOf(r.p)) + (g.market === 'us' ? ' · ' + esc(acctOf(r.p, g.market)) : '') + ' · ' + fmtQty(r.p.qty) + ' 股 · 均價 ' + (g.market === 'us' ? (acctOf(r.p, g.market) === '台幣' ? 'NT$' : '$') : '') + num(r.p.cost, g.market === 'tw' ? 1 : 2) + '</option>';
   }).join('');
   var brokerField = g.refs.length > 1
     ? '<div class="field"><label>券商</label><select id="edit-broker" onchange="syncEditFields()">' + opts + '</select></div>'
     : '<input type="hidden" id="edit-broker" value="0">';
+  var acctField = g.market === 'us'
+    ? '<div class="field"><label>扣款幣別</label><select id="edit-acct"><option value="美金"' + (g.acct === '美金' ? ' selected' : '') + '>美金</option><option value="台幣"' + (g.acct === '台幣' ? ' selected' : '') + '>台幣</option></select><div class="hint">國泰複委託分美金／台幣兩個扣款帳戶，成本幣別不同要分開記。</div></div>'
+    : '<input type="hidden" id="edit-acct" value="台幣">';
   openModal('<h3>修改股數 / 均價</h3><div class="sub">' + esc(g.symbol) + ' ' + esc(g.name || '') + ' · ' + (g.market === 'us' ? '美股' : '台股') + '</div>' +
-    brokerField +
+    brokerField + acctField +
     '<div class="field"><label>股數</label><input id="edit-qty" type="number" step="any" min="0" value="' + esc(g.refs[0].p.qty) + '"></div>' +
-    '<div class="field"><label>均價' + (g.market === 'us' ? '（US$）' : '（NT$）') + '</label><input id="edit-cost" type="number" step="any" min="0" value="' + esc(g.refs[0].p.cost) + '"></div>' +
+    '<div class="field"><label>均價' + (g.market === 'us' ? '（美金：US$／台幣：NT$）' : '（NT$）') + '</label><input id="edit-cost" type="number" step="any" min="0" value="' + esc(g.refs[0].p.cost) + '"></div>' +
     '<div class="field"><div class="hint">股數跟均價直接改，改完按儲存就好。不用每次扣款都改，想到再改也可以。股數改成 0 會移除這筆持倉。</div></div>' +
     '<div class="modal-actions"><button class="btn light" type="button" onclick="closeModal()">取消</button>' +
     '<button class="btn" type="button" onclick="saveEdit(\'' + esc(g.key) + '\')">確認儲存</button></div>');
@@ -650,6 +688,8 @@ function syncEditFields() {
   if (!ref) return;
   document.getElementById('edit-qty').value = ref.p.qty;
   document.getElementById('edit-cost').value = ref.p.cost;
+  var acctEl = document.getElementById('edit-acct');
+  if (acctEl) acctEl.value = acctOf(ref.p, g.market);
 }
 function saveEdit(key) {
   var g = findGroup(key);
@@ -670,6 +710,8 @@ function saveEdit(key) {
   }
   ref.p.qty = parseFloat(qty.toFixed(4));
   ref.p.cost = parseFloat(cost.toFixed(4));
+  if (g.market === 'us') { var acctSel = modalField('edit-acct'); if (acctSel === '美金' || acctSel === '台幣') ref.p.acct = acctSel; }
+  else ref.p.acct = '台幣';
   savePortfolio(); renderAll(); closeModal();
   toast('已更新 ' + displaySym(ref.p) + '：' + ref.p.qty + ' 股 · 均價 ' + cost);
 }
@@ -679,14 +721,17 @@ function openSellModal(key) {
   var g = findGroup(key);
   if (!g) return;
   var opts = g.refs.map(function (r, i) {
-    return '<option value="' + i + '">' + esc(brokerOf(r.p)) + ' · ' + fmtQty(r.p.qty) + ' 股</option>';
+    return '<option value="' + i + '">' + esc(brokerOf(r.p)) + (g.market === 'us' ? ' · ' + esc(acctOf(r.p, g.market)) : '') + ' · ' + fmtQty(r.p.qty) + ' 股</option>';
   }).join('');
   var brokerField = g.refs.length > 1
     ? '<div class="field"><label>券商</label><select id="sell-broker" onchange="syncSellFields()">' + opts + '</select></div>'
     : '<input type="hidden" id="sell-broker" value="0">';
+  var acctField = g.market === 'us'
+    ? '<div class="field"><label>扣款幣別</label><select id="sell-acct"><option value="美金"' + (g.acct === '美金' ? ' selected' : '') + '>美金</option><option value="台幣"' + (g.acct === '台幣' ? ' selected' : '') + '>台幣</option></select></div>'
+    : '<input type="hidden" id="sell-acct" value="台幣">';
   var price = good(g.price) ? g.price : g.avg;
   openModal('<h3>賣出 ' + esc(g.symbol) + '</h3><div class="sub">' + esc(g.name || '') + ' · ' + (g.market === 'us' ? '美股' : '台股') + '</div>' +
-    brokerField +
+    brokerField + acctField +
     '<div class="field"><label>賣出股數</label><input id="sell-qty" type="number" step="any" min="0" value="' + esc(g.refs[0].p.qty) + '" oninput="syncSellPreview()"><div class="hint">持有 ' + fmtQty(g.refs[0].p.qty) + ' 股</div></div>' +
     '<div class="field"><label>賣出價格（每股' + (g.market === 'us' ? ' US$' : ' NT$') + '）</label><input id="sell-price" type="number" step="any" min="0" value="' + esc(price) + '" oninput="syncSellPreview()"></div>' +
     '<div class="field"><label>賣出日期</label><input id="sell-date" type="date" value="' + dateInputVal() + '"></div>' +
@@ -704,6 +749,8 @@ function syncSellFields() {
   var ref = g.refs[idx];
   if (!ref) return;
   document.getElementById('sell-qty').value = ref.p.qty;
+  var acctEl = document.getElementById('sell-acct');
+  if (acctEl) acctEl.value = acctOf(ref.p, g.market);
   syncSellPreview();
 }
 function syncSellPreview() {
@@ -715,10 +762,12 @@ function syncSellPreview() {
   var qty = parseFloat(modalField('sell-qty')) || 0;
   var price = parseFloat(modalField('sell-price')) || 0;
   var fx = g.market === 'us' ? getFx() : 1;
+  var acct = g.market === 'us' ? (modalField('sell-acct') || acctOf(ref.p, g.market)) : '台幣';
   var gross = qty * price;
-  var pnl = (price - Number(ref.p.cost || 0)) * qty;
+  var pnlTwd = acct === '台幣' && g.market === 'us' ? (price * fx - Number(ref.p.cost || 0)) * qty : (price - Number(ref.p.cost || 0)) * qty * fx;
+  var pnl = acct === '台幣' && g.market === 'us' ? pnlTwd : (price - Number(ref.p.cost || 0)) * qty;
   var el = document.getElementById('sell-preview');
-  if (el) el.innerHTML = '賣出總額：<b>' + (g.market === 'us' ? 'US$ ' : 'NT$ ') + fmtInt(gross) + '</b>　損益：<b style="color:' + (pnl >= 0 ? 'var(--green)' : 'var(--red)') + '">' + (pnl >= 0 ? '+' : '-') + (g.market === 'us' ? 'US$ ' : 'NT$ ') + fmtMoney(pnl) + '</b><br>折合台幣損益：<b>' + (pnl * fx >= 0 ? '+' : '-') + 'NT$ ' + fmtMoney(pnl * fx) + '</b>';
+  if (el) el.innerHTML = '賣出總額：<b>' + (g.market === 'us' ? 'US$ ' : 'NT$ ') + fmtInt(gross) + '</b>　損益：<b style="color:' + (pnl >= 0 ? 'var(--green)' : 'var(--red)') + '">' + (pnl >= 0 ? '+' : '-') + (g.market === 'us' ? (acct === '台幣' ? 'NT$ ' : 'US$ ') : 'NT$ ') + fmtMoney(pnl) + '</b><br>折合台幣損益：<b>' + (pnlTwd >= 0 ? '+' : '-') + 'NT$ ' + fmtMoney(pnlTwd) + '</b>';
 }
 function confirmSell(key) {
   var g = findGroup(key);
@@ -734,13 +783,15 @@ function confirmSell(key) {
   if (qty > Number(ref.p.qty)) { toast('賣出股數超過持有股數'); return; }
   if (!Number.isFinite(price) || price <= 0) { toast('請輸入賣出價格'); return; }
   var fx = g.market === 'us' ? getFx() : 1;
+  var acct = g.market === 'us' ? (modalField('sell-acct') || acctOf(ref.p, g.market)) : '台幣';
   var gross = qty * price;
-  var pnl = (price - Number(ref.p.cost || 0)) * qty;
+  var pnlTwd = acct === '台幣' && g.market === 'us' ? (price * fx - Number(ref.p.cost || 0)) * qty : (price - Number(ref.p.cost || 0)) * qty * fx;
+  if (g.market === 'us') ref.p.acct = acct;
   realizedTrades.unshift({
     ts: new Date(date + 'T00:00:00').toISOString(),
-    market: g.market, sym: displaySym(ref.p), broker: brokerOf(ref.p),
+    market: g.market, sym: displaySym(ref.p), broker: brokerOf(ref.p), acct: acct,
     soldQty: qty, cost: Number(ref.p.cost) || 0, sellPrice: price,
-    gross: gross, net: gross, fx: fx, netTwd: pnl * fx, note: note
+    gross: gross, net: gross, fx: fx, netTwd: pnlTwd, note: note
   });
   if (realizedTrades.length > 500) realizedTrades = realizedTrades.slice(0, 500);
   saveRealizedTrades();
@@ -758,7 +809,8 @@ function openAddPosition() {
     '<div class="field"><label>代號</label><input id="add-sym" type="text" placeholder="例如 2330、0050、NVDA" autocomplete="off" autocapitalize="characters"></div>' +
     '<div class="field"><label>成本（每股）</label><input id="add-cost" type="number" step="any" min="0" placeholder="0.00"></div>' +
     '<div class="field"><label>股數</label><input id="add-qty" type="number" step="any" min="0" placeholder="0"></div>' +
-    '<div class="field"><label>券商</label><input id="add-broker" type="text" list="broker-list" placeholder="例如 國泰" autocomplete="off"><datalist id="broker-list"><option value="國泰"></option><option value="兆豐"></option><option value="元大"></option></datalist></div>' +
+    '<div class="field"><label>券商</label><select id="add-broker"><option value="元大">元大</option><option value="國泰" selected>國泰</option><option value="兆豐">兆豐</option></select></div>' +
+    '<div class="field"><label>扣款幣別（美股適用，台股固定台幣）</label><select id="add-acct"><option value="美金" selected>美金</option><option value="台幣">台幣</option></select></div>' +
     '<div class="modal-actions"><button class="btn light" type="button" onclick="closeModal()">取消</button>' +
     '<button class="btn" type="button" onclick="saveAddPosition()">確認新增</button></div>');
   window._addMarket = 'tw';
@@ -772,11 +824,12 @@ function saveAddPosition() {
   var symRaw = (modalField('add-sym') || '').trim().toUpperCase();
   var cost = parseFloat(modalField('add-cost'));
   var qty = parseFloat(modalField('add-qty'));
-  var broker = (modalField('add-broker') || '').trim() || '未指定';
+  var broker = (modalField('add-broker') || '').trim() || '國泰';
+  var acct = market === 'us' ? (modalField('add-acct') || '美金') : '台幣';
   if (!symRaw || !Number.isFinite(cost) || cost <= 0 || !Number.isFinite(qty) || qty <= 0) { toast('請填入代號、成本和股數'); return; }
   var fullSym = market === 'tw' ? normTwSym(symRaw) : symRaw;
   var display = fullSym.replace('.TW', '').replace('.TWO', '');
-  var existing = (portfolio[market] || []).find(function (p) { return p.sym === fullSym && brokerOf(p) === broker; });
+  var existing = (portfolio[market] || []).find(function (p) { return p.sym === fullSym && brokerOf(p) === broker && acctOf(p, market) === acct; });
   if (existing) {
     var totalQty = Number(existing.qty) + qty;
     existing.cost = parseFloat((((Number(existing.cost) || 0) * Number(existing.qty) + cost * qty) / totalQty).toFixed(4));
@@ -785,7 +838,7 @@ function saveAddPosition() {
     saveBuyTrades();
     toast('已合併 ' + display + '，新均價 ' + existing.cost.toFixed(2) + '，共 ' + fmtQty(totalQty) + ' 股');
   } else {
-    portfolio[market].push({ sym: fullSym, displaySym: display, cost: cost, qty: qty, broker: broker, name: '', price: null, lastUpdate: null });
+    portfolio[market].push({ sym: fullSym, displaySym: display, cost: cost, qty: qty, broker: broker, acct: acct, name: '', price: null, lastUpdate: null });
     buyTrades.unshift({ ts: new Date().toISOString(), market: market, sym: display, price: cost, qty: qty, total: cost * qty, broker: broker, note: '新增持倉' });
     saveBuyTrades();
     toast('已新增 ' + display + '，正在抓取現價…');
@@ -793,7 +846,7 @@ function saveAddPosition() {
   if (buyTrades.length > 500) buyTrades = buyTrades.slice(0, 500);
   saveBuyTrades();
   savePortfolio(); renderAll(); closeModal();
-  var idx = (portfolio[market] || []).findIndex(function (p) { return p.sym === fullSym && brokerOf(p) === broker; });
+  var idx = (portfolio[market] || []).findIndex(function (p) { return p.sym === fullSym && brokerOf(p) === broker && acctOf(p, market) === acct; });
   if (idx >= 0) fetchSinglePrice(market, idx);
 }
 async function fetchSinglePrice(market, idx) {
@@ -814,7 +867,8 @@ function openBuyRecord() {
     '<div class="field"><label>代號</label><input id="br-sym" type="text" placeholder="例如 2330、NVDA" autocomplete="off" autocapitalize="characters"></div>' +
     '<div class="field"><label>買入價格</label><input id="br-price" type="number" step="any" min="0" placeholder="0.00"></div>' +
     '<div class="field"><label>股數</label><input id="br-qty" type="number" step="any" min="0" placeholder="0"></div>' +
-    '<div class="field"><label>券商</label><input id="br-broker" type="text" placeholder="例如 國泰" autocomplete="off"></div>' +
+    '<div class="field"><label>券商</label><select id="br-broker"><option value="元大">元大</option><option value="國泰" selected>國泰</option><option value="兆豐">兆豐</option></select></div>' +
+    '<div class="field"><label>扣款幣別（美股適用，台股固定台幣）</label><select id="br-acct"><option value="美金" selected>美金</option><option value="台幣">台幣</option></select></div>' +
     '<div class="field"><label>買入日期</label><input id="br-date" type="date" value="' + dateInputVal() + '"></div>' +
     '<div class="field"><label>備註</label><input id="br-note" type="text" placeholder="買入原因…" autocomplete="off"></div>' +
     '<div class="modal-actions"><button class="btn light" type="button" onclick="closeModal()">取消</button>' +
@@ -830,13 +884,14 @@ function saveBuyRecord() {
   var sym = (modalField('br-sym') || '').trim().toUpperCase();
   var price = parseFloat(modalField('br-price'));
   var qty = parseFloat(modalField('br-qty'));
-  var broker = (modalField('br-broker') || '').trim() || '-';
+  var broker = (modalField('br-broker') || '').trim() || '國泰';
+  var acct = market === 'us' ? (modalField('br-acct') || '美金') : '台幣';
   var date = modalField('br-date') || dateInputVal();
   var note = (modalField('br-note') || '').trim();
   if (!sym) { toast('請輸入股票代號'); return; }
   if (!Number.isFinite(price) || price <= 0) { toast('請輸入有效的買入價格'); return; }
   if (!Number.isFinite(qty) || qty <= 0) { toast('請輸入有效的股數'); return; }
-  buyTrades.unshift({ ts: new Date(date + 'T00:00:00').toISOString(), market: market, sym: sym, price: price, qty: qty, total: price * qty, broker: broker, note: note });
+  buyTrades.unshift({ ts: new Date(date + 'T00:00:00').toISOString(), market: market, sym: sym, price: price, qty: qty, total: price * qty, broker: broker, acct: acct, note: note });
   if (buyTrades.length > 500) buyTrades = buyTrades.slice(0, 500);
   saveBuyTrades(); renderBuyRecords(); closeModal();
   toast('已新增 ' + sym + ' 買入紀錄 × ' + fmtQty(qty));
@@ -857,7 +912,7 @@ function openManualSell() {
     '<div class="field"><label>市場</label><div class="seg"><button type="button" data-mkt="tw" class="active" onclick="pickMsMarket(this)">台股</button><button type="button" data-mkt="us" onclick="pickMsMarket(this)">美股</button></div></div>' +
     '<div class="field"><label>損益金額（台幣，虧損填負數）</label><input id="ms-pnl" type="number" step="any" placeholder="例如 -3104"></div>' +
     '<div class="field"><label>賣出股數</label><input id="ms-qty" type="number" step="any" min="0" placeholder="0"></div>' +
-    '<div class="field"><label>券商</label><input id="ms-broker" type="text" placeholder="例如 國泰" autocomplete="off"></div>' +
+    '<div class="field"><label>券商</label><select id="ms-broker"><option value="元大">元大</option><option value="國泰" selected>國泰</option><option value="兆豐">兆豐</option></select></div>' +
     '<div class="field"><label>賣出日期</label><input id="ms-date" type="date" value="' + dateInputVal() + '"></div>' +
     '<div class="modal-actions"><button class="btn light" type="button" onclick="closeModal()">取消</button>' +
     '<button class="btn" type="button" onclick="saveManualSell()">確認補登</button></div>');
@@ -872,7 +927,7 @@ function saveManualSell() {
   var market = window._msMarket || 'tw';
   var pnl = parseFloat(modalField('ms-pnl'));
   var qty = parseFloat(modalField('ms-qty')) || 0;
-  var broker = (modalField('ms-broker') || '').trim() || '-';
+  var broker = (modalField('ms-broker') || '').trim() || '國泰';
   var date = modalField('ms-date') || dateInputVal();
   if (!sym) { toast('請輸入股票代號'); return; }
   if (!Number.isFinite(pnl)) { toast('請輸入損益金額（虧損填負數）'); return; }
@@ -1021,6 +1076,13 @@ function bindEvents() {
     importBtn.addEventListener('click', function () { importFile.click(); });
     importFile.addEventListener('change', importPortfolio);
   }
+  var recordsBtn = document.getElementById('records-btn');
+  if (recordsBtn) recordsBtn.addEventListener('click', function () { var el = document.getElementById('buy-records-section'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  document.querySelectorAll('[data-jump]').forEach(function (btn) {
+    btn.addEventListener('click', function () { var el = document.getElementById(btn.getAttribute('data-jump')); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  });
+  document.addEventListener('dblclick', function (e) { if (!e.target.closest('input,textarea,select')) e.preventDefault(); }, { passive: false });
+  document.addEventListener('gesturestart', function (e) { e.preventDefault(); });
   var buyAddBtn = document.getElementById('buy-add-btn');
   if (buyAddBtn) buyAddBtn.addEventListener('click', openBuyRecord);
   var msBtn = document.getElementById('manual-sell-btn');
@@ -1056,7 +1118,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 else init();
 
 /* 供測試用的掛鉤（不影響使用） */
-window.SR5 = { state: state, groups: groups, totals: totals, renderAll: renderAll, importPortfolioData: importPortfolioData, refreshLive: refreshLive, loadSnapshot: loadSnapshot, getFx: getFx, openEditModal: openEditModal, saveEdit: saveEdit, openSellModal: openSellModal, confirmSell: confirmSell, openAddPosition: openAddPosition, saveAddPosition: saveAddPosition };
+window.SR5 = { state: state, groups: groups, totals: totals, renderAll: renderAll, importPortfolioData: importPortfolioData, refreshLive: refreshLive, loadSnapshot: loadSnapshot, getFx: getFx, acctOf: acctOf, costTwdOf: costTwdOf, fmtChip: fmtChip, openEditModal: openEditModal, saveEdit: saveEdit, openSellModal: openSellModal, confirmSell: confirmSell, openAddPosition: openAddPosition, saveAddPosition: saveAddPosition, openBuyRecord: openBuyRecord, openManualSell: openManualSell };
 </script>
 </body>
 </html>
