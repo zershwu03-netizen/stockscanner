@@ -1,105 +1,105 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-29T01:52:14.225Z",
+  "generatedAt": "2026-12-29T09:31:05.235Z",
   "source": "Yahoo Finance chart via GitHub Actions",
   "quotes": {
     "00662.TW": {
       "symbol": "00662.TW",
       "resolvedSymbol": "00662.TW",
       "name": "FUBON ASSET MANAGEMENT CO LTD N",
-      "price": 23.69,
+      "price": 23.73,
       "currency": "TWD",
       "exchange": "TAI",
-      "marketTime": 1798507921,
-      "fetchedAt": "2026-12-29T01:52:13.416Z",
-      "stale": false
-    },
-    "0050.TW": {
-      "symbol": "0050.TW",
-      "resolvedSymbol": "0050.TW",
-      "name": "YUANTA SECURITIES INV TRUST CO ",
-      "price": 90.45,
-      "currency": "TWD",
-      "exchange": "TAI",
-      "marketTime": 1798507930,
-      "fetchedAt": "2026-12-29T01:52:13.420Z",
+      "marketTime": 1798522224,
+      "fetchedAt": "2026-12-29T09:31:04.391Z",
       "stale": false
     },
     "0051.TW": {
       "symbol": "0051.TW",
       "resolvedSymbol": "0051.TW",
       "name": "YUANTA SECURITIES INV TRUST CO ",
-      "price": 115.75,
+      "price": 116.55,
       "currency": "TWD",
       "exchange": "TAI",
-      "marketTime": 1798507830,
-      "fetchedAt": "2026-12-29T01:52:13.421Z",
+      "marketTime": 1798522221,
+      "fetchedAt": "2026-12-29T09:31:04.393Z",
       "stale": false
     },
-    "00757.TW": {
-      "symbol": "00757.TW",
-      "resolvedSymbol": "00757.TW",
-      "name": "UNI-PRESIDENT ASSETS MGMT CORP ",
-      "price": 138.55,
+    "0050.TW": {
+      "symbol": "0050.TW",
+      "resolvedSymbol": "0050.TW",
+      "name": "YUANTA SECURITIES INV TRUST CO ",
+      "price": 90.8,
       "currency": "TWD",
       "exchange": "TAI",
-      "marketTime": 1798507856,
-      "fetchedAt": "2026-12-29T01:52:13.458Z",
+      "marketTime": 1798522201,
+      "fetchedAt": "2026-12-29T09:31:04.396Z",
       "stale": false
     },
     "00733.TW": {
       "symbol": "00733.TW",
       "resolvedSymbol": "00733.TW",
       "name": "FUBON ASSET MANAGEMENT CO LTD F",
-      "price": 51.55,
+      "price": 52.15,
       "currency": "TWD",
       "exchange": "TAI",
-      "marketTime": 1798507906,
-      "fetchedAt": "2026-12-29T01:52:13.480Z",
+      "marketTime": 1798522205,
+      "fetchedAt": "2026-12-29T09:31:04.450Z",
+      "stale": false
+    },
+    "00757.TW": {
+      "symbol": "00757.TW",
+      "resolvedSymbol": "00757.TW",
+      "name": "UNI-PRESIDENT ASSETS MGMT CORP ",
+      "price": 138.75,
+      "currency": "TWD",
+      "exchange": "TAI",
+      "marketTime": 1798522232,
+      "fetchedAt": "2026-12-29T09:31:04.452Z",
       "stale": false
     },
     "00762.TW": {
       "symbol": "00762.TW",
       "resolvedSymbol": "00762.TW",
       "name": "YUANTA SECURITIES CO.LTD STOXX ",
-      "price": 98.7,
+      "price": 98.95,
       "currency": "TWD",
       "exchange": "TAI",
-      "marketTime": 1798507830,
-      "fetchedAt": "2026-12-29T01:52:13.480Z",
+      "marketTime": 1798522202,
+      "fetchedAt": "2026-12-29T09:31:04.454Z",
       "stale": false
     },
     "00949.TW": {
       "symbol": "00949.TW",
       "resolvedSymbol": "00949.TW",
       "name": "FUH HWA SECURITIES INVESTMENT T",
-      "price": 19.54,
+      "price": 19.59,
       "currency": "TWD",
       "exchange": "TAI",
-      "marketTime": 1798507847,
-      "fetchedAt": "2026-12-29T01:52:13.497Z",
+      "marketTime": 1798522202,
+      "fetchedAt": "2026-12-29T09:31:04.512Z",
       "stale": false
     },
     "1101.TW": {
       "symbol": "1101.TW",
       "resolvedSymbol": "1101.TW",
       "name": "TCC GROUP HOLDINGS CO LTD",
-      "price": 24.25,
+      "price": 24.2,
       "currency": "TWD",
       "exchange": "TAI",
-      "marketTime": 1798507900,
-      "fetchedAt": "2026-12-29T01:52:13.529Z",
+      "marketTime": 1798522240,
+      "fetchedAt": "2026-12-29T09:31:04.514Z",
       "stale": false
     },
     "2408.TW": {
       "symbol": "2408.TW",
       "resolvedSymbol": "2408.TW",
       "name": "NANYA TECHNOLOGY CORPORATION",
-      "price": 283.5,
+      "price": 287.5,
       "currency": "TWD",
       "exchange": "TAI",
-      "marketTime": 1798507930,
-      "fetchedAt": "2026-12-29T01:52:13.531Z",
+      "marketTime": 1798522202,
+      "fetchedAt": "2026-12-29T09:31:04.515Z",
       "stale": false
     },
     "2330.TW": {
@@ -109,63 +109,52 @@
       "price": 2140,
       "currency": "TWD",
       "exchange": "TAI",
-      "marketTime": 1798507930,
-      "fetchedAt": "2026-12-29T01:52:13.543Z",
-      "stale": false
-    },
-    "2884.TW": {
-      "symbol": "2884.TW",
-      "resolvedSymbol": "2884.TW",
-      "name": "E SUN FINANCIAL HOLDINGS",
-      "price": 36.6,
-      "currency": "TWD",
-      "exchange": "TAI",
-      "marketTime": 1798507928,
-      "fetchedAt": "2026-12-29T01:52:13.546Z",
+      "marketTime": 1798522205,
+      "fetchedAt": "2026-12-29T09:31:04.520Z",
       "stale": false
     },
     "3135.TW": {
       "symbol": "3135.TW",
       "resolvedSymbol": "3135.TW",
       "name": "GOLDKEY TECHNOLOGY CORPORATION",
-      "price": 102,
+      "price": 101.5,
       "currency": "TWD",
       "exchange": "TAI",
-      "marketTime": 1798507810,
-      "fetchedAt": "2026-12-29T01:52:13.569Z",
+      "marketTime": 1798522233,
+      "fetchedAt": "2026-12-29T09:31:04.561Z",
       "stale": false
     },
-    "6869.TW": {
-      "symbol": "6869.TW",
-      "resolvedSymbol": "6869.TW",
-      "name": "J&V ENERGY TECHNOLOGY CO LTD",
-      "price": 58,
+    "2884.TW": {
+      "symbol": "2884.TW",
+      "resolvedSymbol": "2884.TW",
+      "name": "E SUN FINANCIAL HOLDINGS",
+      "price": 36.2,
       "currency": "TWD",
       "exchange": "TAI",
-      "marketTime": 1798507913,
-      "fetchedAt": "2026-12-29T01:52:13.590Z",
+      "marketTime": 1798522225,
+      "fetchedAt": "2026-12-29T09:31:04.575Z",
       "stale": false
     },
     "6202.TW": {
       "symbol": "6202.TW",
       "resolvedSymbol": "6202.TW",
       "name": "HOLTEK SEMICONDUCTOR INC",
-      "price": 41,
+      "price": 41.6,
       "currency": "TWD",
       "exchange": "TAI",
-      "marketTime": 1798507833,
-      "fetchedAt": "2026-12-29T01:52:13.592Z",
+      "marketTime": 1798522208,
+      "fetchedAt": "2026-12-29T09:31:04.586Z",
       "stale": false
     },
     "9958.TW": {
       "symbol": "9958.TW",
       "resolvedSymbol": "9958.TW",
       "name": "CENTURY IRON & STEEL INDUSTRIAL",
-      "price": 61.6,
+      "price": 61.3,
       "currency": "TWD",
       "exchange": "TAI",
-      "marketTime": 1798507926,
-      "fetchedAt": "2026-12-29T01:52:13.616Z",
+      "marketTime": 1798522239,
+      "fetchedAt": "2026-12-29T09:31:04.634Z",
       "stale": false
     },
     "AMD": {
@@ -176,7 +165,29 @@
       "currency": "USD",
       "exchange": "NMS",
       "marketTime": 1798491601,
-      "fetchedAt": "2026-12-29T01:52:13.626Z",
+      "fetchedAt": "2026-12-29T09:31:04.635Z",
+      "stale": false
+    },
+    "6869.TW": {
+      "symbol": "6869.TW",
+      "resolvedSymbol": "6869.TW",
+      "name": "J&V ENERGY TECHNOLOGY CO LTD",
+      "price": 58.8,
+      "currency": "TWD",
+      "exchange": "TAI",
+      "marketTime": 1798522233,
+      "fetchedAt": "2026-12-29T09:31:04.642Z",
+      "stale": false
+    },
+    "3264.TW": {
+      "symbol": "3264.TW",
+      "resolvedSymbol": "3264.TWO",
+      "name": "ARDENTEC CORPORATION",
+      "price": 149,
+      "currency": "TWD",
+      "exchange": "TWO",
+      "marketTime": 1798522212,
+      "fetchedAt": "2026-12-29T09:31:04.676Z",
       "stale": false
     },
     "AMKR": {
@@ -187,29 +198,7 @@
       "currency": "USD",
       "exchange": "NMS",
       "marketTime": 1798491601,
-      "fetchedAt": "2026-12-29T01:52:13.639Z",
-      "stale": false
-    },
-    "3264.TW": {
-      "symbol": "3264.TW",
-      "resolvedSymbol": "3264.TWO",
-      "name": "ARDENTEC CORPORATION",
-      "price": 148.5,
-      "currency": "TWD",
-      "exchange": "TWO",
-      "marketTime": 1798507922,
-      "fetchedAt": "2026-12-29T01:52:13.651Z",
-      "stale": false
-    },
-    "AVGO": {
-      "symbol": "AVGO",
-      "resolvedSymbol": "AVGO",
-      "name": "Broadcom Inc.",
-      "price": 404.12,
-      "currency": "USD",
-      "exchange": "NMS",
-      "marketTime": 1798491601,
-      "fetchedAt": "2026-12-29T01:52:13.662Z",
+      "fetchedAt": "2026-12-29T09:31:04.690Z",
       "stale": false
     },
     "BLNK": {
@@ -220,7 +209,18 @@
       "currency": "USD",
       "exchange": "NCM",
       "marketTime": 1798491600,
-      "fetchedAt": "2026-12-29T01:52:13.664Z",
+      "fetchedAt": "2026-12-29T09:31:04.691Z",
+      "stale": false
+    },
+    "AVGO": {
+      "symbol": "AVGO",
+      "resolvedSymbol": "AVGO",
+      "name": "Broadcom Inc.",
+      "price": 404.12,
+      "currency": "USD",
+      "exchange": "NMS",
+      "marketTime": 1798491601,
+      "fetchedAt": "2026-12-29T09:31:04.692Z",
       "stale": false
     },
     "CRM": {
@@ -231,7 +231,7 @@
       "currency": "USD",
       "exchange": "NYQ",
       "marketTime": 1798491602,
-      "fetchedAt": "2026-12-29T01:52:13.678Z",
+      "fetchedAt": "2026-12-29T09:31:04.731Z",
       "stale": false
     },
     "CRWV": {
@@ -242,7 +242,7 @@
       "currency": "USD",
       "exchange": "NMS",
       "marketTime": 1798491600,
-      "fetchedAt": "2026-12-29T01:52:13.690Z",
+      "fetchedAt": "2026-12-29T09:31:04.734Z",
       "stale": false
     },
     "FUBO": {
@@ -253,7 +253,7 @@
       "currency": "USD",
       "exchange": "NYQ",
       "marketTime": 1798491602,
-      "fetchedAt": "2026-12-29T01:52:13.698Z",
+      "fetchedAt": "2026-12-29T09:31:04.736Z",
       "stale": false
     },
     "GEV": {
@@ -264,7 +264,7 @@
       "currency": "USD",
       "exchange": "NYQ",
       "marketTime": 1798491602,
-      "fetchedAt": "2026-12-29T01:52:13.709Z",
+      "fetchedAt": "2026-12-29T09:31:04.746Z",
       "stale": false
     },
     "GRAB": {
@@ -275,128 +275,7 @@
       "currency": "USD",
       "exchange": "NMS",
       "marketTime": 1798491601,
-      "fetchedAt": "2026-12-29T01:52:13.735Z",
-      "stale": false
-    },
-    "HOOD": {
-      "symbol": "HOOD",
-      "resolvedSymbol": "HOOD",
-      "name": "Robinhood Markets, Inc.",
-      "price": 73.83,
-      "currency": "USD",
-      "exchange": "NMS",
-      "marketTime": 1798491601,
-      "fetchedAt": "2026-12-29T01:52:13.752Z",
-      "stale": false
-    },
-    "GLW": {
-      "symbol": "GLW",
-      "resolvedSymbol": "GLW",
-      "name": "Corning Incorporated",
-      "price": 107.07,
-      "currency": "USD",
-      "exchange": "NYQ",
-      "marketTime": 1798491761,
-      "fetchedAt": "2026-12-29T01:52:13.753Z",
-      "stale": false
-    },
-    "LAC": {
-      "symbol": "LAC",
-      "resolvedSymbol": "LAC",
-      "name": "Lithium Americas Corp.",
-      "price": 1.21,
-      "currency": "USD",
-      "exchange": "NYQ",
-      "marketTime": 1798491602,
-      "fetchedAt": "2026-12-29T01:52:13.790Z",
-      "stale": false
-    },
-    "INTC": {
-      "symbol": "INTC",
-      "resolvedSymbol": "INTC",
-      "name": "Intel Corporation",
-      "price": 58.44,
-      "currency": "USD",
-      "exchange": "NMS",
-      "marketTime": 1798491600,
-      "fetchedAt": "2026-12-29T01:52:13.803Z",
-      "stale": false
-    },
-    "LRCX": {
-      "symbol": "LRCX",
-      "resolvedSymbol": "LRCX",
-      "name": "Lam Research Corporation",
-      "price": 185.93,
-      "currency": "USD",
-      "exchange": "NMS",
-      "marketTime": 1798491601,
-      "fetchedAt": "2026-12-29T01:52:13.812Z",
-      "stale": false
-    },
-    "META": {
-      "symbol": "META",
-      "resolvedSymbol": "META",
-      "name": "Meta Platforms, Inc.",
-      "price": 729.11,
-      "currency": "USD",
-      "exchange": "NMS",
-      "marketTime": 1798491601,
-      "fetchedAt": "2026-12-29T01:52:13.828Z",
-      "stale": false
-    },
-    "MSFT": {
-      "symbol": "MSFT",
-      "resolvedSymbol": "MSFT",
-      "name": "Microsoft Corporation",
-      "price": 463.73,
-      "currency": "USD",
-      "exchange": "NMS",
-      "marketTime": 1798491601,
-      "fetchedAt": "2026-12-29T01:52:13.858Z",
-      "stale": false
-    },
-    "MSTR": {
-      "symbol": "MSTR",
-      "resolvedSymbol": "MSTR",
-      "name": "Strategy Inc",
-      "price": 63.6,
-      "currency": "USD",
-      "exchange": "NMS",
-      "marketTime": 1798491601,
-      "fetchedAt": "2026-12-29T01:52:13.859Z",
-      "stale": false
-    },
-    "MU": {
-      "symbol": "MU",
-      "resolvedSymbol": "MU",
-      "name": "Micron Technology, Inc.",
-      "price": 746.26,
-      "currency": "USD",
-      "exchange": "NMS",
-      "marketTime": 1798491600,
-      "fetchedAt": "2026-12-29T01:52:13.888Z",
-      "stale": false
-    },
-    "NFLX": {
-      "symbol": "NFLX",
-      "resolvedSymbol": "NFLX",
-      "name": "Netflix, Inc.",
-      "price": 64.6,
-      "currency": "USD",
-      "exchange": "NMS",
-      "marketTime": 1798491600,
-      "fetchedAt": "2026-12-29T01:52:13.896Z",
-      "stale": false
-    },
-    "NBIS": {
-      "symbol": "NBIS",
-      "resolvedSymbol": "NBIS",
-      "name": "Nebius Group N.V.",
-      "price": 93.86,
-      "currency": "USD",
-      "exchange": "NMS",
-      "marketTime": 1798491600,
-      "fetchedAt": "2026-12-29T01:52:13.897Z",
+      "fetchedAt": "2026-12-29T09:31:04.783Z",
       "stale": false
     },
     "GOOGL": {
@@ -407,40 +286,128 @@
       "currency": "USD",
       "exchange": "NMS",
       "marketTime": 1798491601,
-      "fetchedAt": "2026-12-29T01:52:13.911Z",
+      "fetchedAt": "2026-12-29T09:31:04.784Z",
       "stale": false
     },
-    "NOW": {
-      "symbol": "NOW",
-      "resolvedSymbol": "NOW",
-      "name": "ServiceNow, Inc.",
-      "price": 79.62,
+    "HOOD": {
+      "symbol": "HOOD",
+      "resolvedSymbol": "HOOD",
+      "name": "Robinhood Markets, Inc.",
+      "price": 73.83,
+      "currency": "USD",
+      "exchange": "NMS",
+      "marketTime": 1798491601,
+      "fetchedAt": "2026-12-29T09:31:04.797Z",
+      "stale": false
+    },
+    "GLW": {
+      "symbol": "GLW",
+      "resolvedSymbol": "GLW",
+      "name": "Corning Incorporated",
+      "price": 107.07,
+      "currency": "USD",
+      "exchange": "NYQ",
+      "marketTime": 1798491761,
+      "fetchedAt": "2026-12-29T09:31:04.826Z",
+      "stale": false
+    },
+    "LAC": {
+      "symbol": "LAC",
+      "resolvedSymbol": "LAC",
+      "name": "Lithium Americas Corp.",
+      "price": 1.21,
       "currency": "USD",
       "exchange": "NYQ",
       "marketTime": 1798491602,
-      "fetchedAt": "2026-12-29T01:52:13.933Z",
+      "fetchedAt": "2026-12-29T09:31:04.836Z",
       "stale": false
     },
-    "NVDA": {
-      "symbol": "NVDA",
-      "resolvedSymbol": "NVDA",
-      "name": "NVIDIA Corporation",
-      "price": 141.85,
+    "INTC": {
+      "symbol": "INTC",
+      "resolvedSymbol": "INTC",
+      "name": "Intel Corporation",
+      "price": 58.44,
       "currency": "USD",
       "exchange": "NMS",
       "marketTime": 1798491600,
-      "fetchedAt": "2026-12-29T01:52:13.943Z",
+      "fetchedAt": "2026-12-29T09:31:04.850Z",
       "stale": false
     },
-    "ONDS": {
-      "symbol": "ONDS",
-      "resolvedSymbol": "ONDS",
-      "name": "Ondas Inc",
-      "price": 4.94,
+    "LRCX": {
+      "symbol": "LRCX",
+      "resolvedSymbol": "LRCX",
+      "name": "Lam Research Corporation",
+      "price": 185.93,
       "currency": "USD",
-      "exchange": "NCM",
+      "exchange": "NMS",
+      "marketTime": 1798491601,
+      "fetchedAt": "2026-12-29T09:31:04.853Z",
+      "stale": false
+    },
+    "META": {
+      "symbol": "META",
+      "resolvedSymbol": "META",
+      "name": "Meta Platforms, Inc.",
+      "price": 729.11,
+      "currency": "USD",
+      "exchange": "NMS",
+      "marketTime": 1798491601,
+      "fetchedAt": "2026-12-29T09:31:04.879Z",
+      "stale": false
+    },
+    "MSFT": {
+      "symbol": "MSFT",
+      "resolvedSymbol": "MSFT",
+      "name": "Microsoft Corporation",
+      "price": 463.73,
+      "currency": "USD",
+      "exchange": "NMS",
+      "marketTime": 1798491601,
+      "fetchedAt": "2026-12-29T09:31:04.895Z",
+      "stale": false
+    },
+    "MSTR": {
+      "symbol": "MSTR",
+      "resolvedSymbol": "MSTR",
+      "name": "Strategy Inc",
+      "price": 63.6,
+      "currency": "USD",
+      "exchange": "NMS",
+      "marketTime": 1798491601,
+      "fetchedAt": "2026-12-29T09:31:04.898Z",
+      "stale": false
+    },
+    "NBIS": {
+      "symbol": "NBIS",
+      "resolvedSymbol": "NBIS",
+      "name": "Nebius Group N.V.",
+      "price": 93.86,
+      "currency": "USD",
+      "exchange": "NMS",
       "marketTime": 1798491600,
-      "fetchedAt": "2026-12-29T01:52:13.949Z",
+      "fetchedAt": "2026-12-29T09:31:04.924Z",
+      "stale": false
+    },
+    "MU": {
+      "symbol": "MU",
+      "resolvedSymbol": "MU",
+      "name": "Micron Technology, Inc.",
+      "price": 746.26,
+      "currency": "USD",
+      "exchange": "NMS",
+      "marketTime": 1798491600,
+      "fetchedAt": "2026-12-29T09:31:04.925Z",
+      "stale": false
+    },
+    "NFLX": {
+      "symbol": "NFLX",
+      "resolvedSymbol": "NFLX",
+      "name": "Netflix, Inc.",
+      "price": 64.6,
+      "currency": "USD",
+      "exchange": "NMS",
+      "marketTime": 1798491600,
+      "fetchedAt": "2026-12-29T09:31:04.947Z",
       "stale": false
     },
     "NOK": {
@@ -451,95 +418,40 @@
       "currency": "USD",
       "exchange": "NYQ",
       "marketTime": 1798491602,
-      "fetchedAt": "2026-12-29T01:52:13.949Z",
+      "fetchedAt": "2026-12-29T09:31:04.960Z",
       "stale": false
     },
-    "PYPL": {
-      "symbol": "PYPL",
-      "resolvedSymbol": "PYPL",
-      "name": "PayPal Holdings, Inc.",
-      "price": 56.81,
-      "currency": "USD",
-      "exchange": "NMS",
-      "marketTime": 1798491600,
-      "fetchedAt": "2026-12-29T01:52:13.992Z",
-      "stale": false
-    },
-    "QQQ": {
-      "symbol": "QQQ",
-      "resolvedSymbol": "QQQ",
-      "name": "Invesco QQQ Trust, Series 1",
-      "price": 678.67,
-      "currency": "USD",
-      "exchange": "NGM",
-      "marketTime": 1798491600,
-      "fetchedAt": "2026-12-29T01:52:14.009Z",
-      "stale": false
-    },
-    "QQQM": {
-      "symbol": "QQQM",
-      "resolvedSymbol": "QQQM",
-      "name": "Invesco NASDAQ 100 ETF",
-      "price": 279.49,
-      "currency": "USD",
-      "exchange": "NGM",
-      "marketTime": 1798491600,
-      "fetchedAt": "2026-12-29T01:52:14.034Z",
-      "stale": false
-    },
-    "ORCL": {
-      "symbol": "ORCL",
-      "resolvedSymbol": "ORCL",
-      "name": "Oracle Corporation",
-      "price": 117.71,
+    "NOW": {
+      "symbol": "NOW",
+      "resolvedSymbol": "NOW",
+      "name": "ServiceNow, Inc.",
+      "price": 79.62,
       "currency": "USD",
       "exchange": "NYQ",
-      "marketTime": 1798491824,
-      "fetchedAt": "2026-12-29T01:52:14.047Z",
+      "marketTime": 1798491602,
+      "fetchedAt": "2026-12-29T09:31:04.970Z",
       "stale": false
     },
-    "SENS": {
-      "symbol": "SENS",
-      "resolvedSymbol": "SENS",
-      "name": "Senseonics Holdings, Inc.",
-      "price": 10.43,
+    "NVDA": {
+      "symbol": "NVDA",
+      "resolvedSymbol": "NVDA",
+      "name": "NVIDIA Corporation",
+      "price": 141.85,
       "currency": "USD",
       "exchange": "NMS",
       "marketTime": 1798491600,
-      "fetchedAt": "2026-12-29T01:52:14.050Z",
+      "fetchedAt": "2026-12-29T09:31:04.985Z",
       "stale": false
     },
-    "SHOP": {
-      "symbol": "SHOP",
-      "resolvedSymbol": "SHOP",
-      "name": "Shopify Inc.",
-      "price": 175.07,
+    "ONDS": {
+      "symbol": "ONDS",
+      "resolvedSymbol": "ONDS",
+      "name": "Ondas Inc",
+      "price": 4.94,
       "currency": "USD",
-      "exchange": "NMS",
+      "exchange": "NCM",
       "marketTime": 1798491600,
-      "fetchedAt": "2026-12-29T01:52:14.071Z",
-      "stale": false
-    },
-    "SKHY": {
-      "symbol": "SKHY",
-      "resolvedSymbol": "SKHY",
-      "name": "SK hynix Inc.",
-      "price": 121.48,
-      "currency": "USD",
-      "exchange": "NMS",
-      "marketTime": 1798491600,
-      "fetchedAt": "2026-12-29T01:52:14.085Z",
-      "stale": false
-    },
-    "SMCI": {
-      "symbol": "SMCI",
-      "resolvedSymbol": "SMCI",
-      "name": "Super Micro Computer, Inc.",
-      "price": 26.73,
-      "currency": "USD",
-      "exchange": "NMS",
-      "marketTime": 1798491600,
-      "fetchedAt": "2026-12-29T01:52:14.088Z",
+      "fetchedAt": "2026-12-29T09:31:04.996Z",
       "stale": false
     },
     "OPEN": {
@@ -550,7 +462,95 @@
       "currency": "USD",
       "exchange": "NMS",
       "marketTime": 1798491600,
-      "fetchedAt": "2026-12-29T01:52:14.120Z",
+      "fetchedAt": "2026-12-29T09:31:05.008Z",
+      "stale": false
+    },
+    "PYPL": {
+      "symbol": "PYPL",
+      "resolvedSymbol": "PYPL",
+      "name": "PayPal Holdings, Inc.",
+      "price": 56.81,
+      "currency": "USD",
+      "exchange": "NMS",
+      "marketTime": 1798491600,
+      "fetchedAt": "2026-12-29T09:31:05.035Z",
+      "stale": false
+    },
+    "ORCL": {
+      "symbol": "ORCL",
+      "resolvedSymbol": "ORCL",
+      "name": "Oracle Corporation",
+      "price": 117.71,
+      "currency": "USD",
+      "exchange": "NYQ",
+      "marketTime": 1798491824,
+      "fetchedAt": "2026-12-29T09:31:05.038Z",
+      "stale": false
+    },
+    "QQQ": {
+      "symbol": "QQQ",
+      "resolvedSymbol": "QQQ",
+      "name": "Invesco QQQ Trust, Series 1",
+      "price": 678.67,
+      "currency": "USD",
+      "exchange": "NGM",
+      "marketTime": 1798491600,
+      "fetchedAt": "2026-12-29T09:31:05.061Z",
+      "stale": false
+    },
+    "QQQM": {
+      "symbol": "QQQM",
+      "resolvedSymbol": "QQQM",
+      "name": "Invesco NASDAQ 100 ETF",
+      "price": 279.49,
+      "currency": "USD",
+      "exchange": "NGM",
+      "marketTime": 1798491600,
+      "fetchedAt": "2026-12-29T09:31:05.072Z",
+      "stale": false
+    },
+    "SHOP": {
+      "symbol": "SHOP",
+      "resolvedSymbol": "SHOP",
+      "name": "Shopify Inc.",
+      "price": 175.07,
+      "currency": "USD",
+      "exchange": "NMS",
+      "marketTime": 1798491600,
+      "fetchedAt": "2026-12-29T09:31:05.082Z",
+      "stale": false
+    },
+    "SENS": {
+      "symbol": "SENS",
+      "resolvedSymbol": "SENS",
+      "name": "Senseonics Holdings, Inc.",
+      "price": 10.43,
+      "currency": "USD",
+      "exchange": "NMS",
+      "marketTime": 1798491600,
+      "fetchedAt": "2026-12-29T09:31:05.083Z",
+      "stale": false
+    },
+    "SKHY": {
+      "symbol": "SKHY",
+      "resolvedSymbol": "SKHY",
+      "name": "SK hynix Inc.",
+      "price": 121.48,
+      "currency": "USD",
+      "exchange": "NMS",
+      "marketTime": 1798491600,
+      "fetchedAt": "2026-12-29T09:31:05.108Z",
+      "stale": false
+    },
+    "SMCI": {
+      "symbol": "SMCI",
+      "resolvedSymbol": "SMCI",
+      "name": "Super Micro Computer, Inc.",
+      "price": 26.73,
+      "currency": "USD",
+      "exchange": "NMS",
+      "marketTime": 1798491600,
+      "fetchedAt": "2026-12-29T09:31:05.124Z",
       "stale": false
     },
     "SNDK": {
@@ -561,18 +561,7 @@
       "currency": "USD",
       "exchange": "NMS",
       "marketTime": 1798491600,
-      "fetchedAt": "2026-12-29T01:52:14.124Z",
-      "stale": false
-    },
-    "TMC": {
-      "symbol": "TMC",
-      "resolvedSymbol": "TMC",
-      "name": "TMC the metals company Inc.",
-      "price": 2.57,
-      "currency": "USD",
-      "exchange": "NMS",
-      "marketTime": 1798491600,
-      "fetchedAt": "2026-12-29T01:52:14.130Z",
+      "fetchedAt": "2026-12-29T09:31:05.130Z",
       "stale": false
     },
     "SMH": {
@@ -583,40 +572,18 @@
       "currency": "USD",
       "exchange": "NGM",
       "marketTime": 1798491600,
-      "fetchedAt": "2026-12-29T01:52:14.140Z",
+      "fetchedAt": "2026-12-29T09:31:05.140Z",
       "stale": false
     },
-    "USDTWD=X": {
-      "symbol": "USDTWD=X",
-      "resolvedSymbol": "USDTWD=X",
-      "name": "USD/TWD",
-      "price": 33.066,
-      "currency": "TWD",
-      "exchange": "CCY",
-      "marketTime": 1798509131,
-      "fetchedAt": "2026-12-29T01:52:14.168Z",
-      "stale": false
-    },
-    "TSM": {
-      "symbol": "TSM",
-      "resolvedSymbol": "TSM",
-      "name": "Taiwan Semiconductor Manufactur",
-      "price": 348.03,
+    "TMC": {
+      "symbol": "TMC",
+      "resolvedSymbol": "TMC",
+      "name": "TMC the metals company Inc.",
+      "price": 2.57,
       "currency": "USD",
-      "exchange": "NYQ",
-      "marketTime": 1798491602,
-      "fetchedAt": "2026-12-29T01:52:14.183Z",
-      "stale": false
-    },
-    "VOO": {
-      "symbol": "VOO",
-      "resolvedSymbol": "VOO",
-      "name": "Vanguard S&P 500 ETF",
-      "price": 679.22,
-      "currency": "USD",
-      "exchange": "PCX",
+      "exchange": "NMS",
       "marketTime": 1798491600,
-      "fetchedAt": "2026-12-29T01:52:14.184Z",
+      "fetchedAt": "2026-12-29T09:31:05.157Z",
       "stale": false
     },
     "TSLA": {
@@ -627,7 +594,40 @@
       "currency": "USD",
       "exchange": "NMS",
       "marketTime": 1798491600,
-      "fetchedAt": "2026-12-29T01:52:14.222Z",
+      "fetchedAt": "2026-12-29T09:31:05.168Z",
+      "stale": false
+    },
+    "USDTWD=X": {
+      "symbol": "USDTWD=X",
+      "resolvedSymbol": "USDTWD=X",
+      "name": "USD/TWD",
+      "price": 33.019,
+      "currency": "TWD",
+      "exchange": "CCY",
+      "marketTime": 1798536661,
+      "fetchedAt": "2026-12-29T09:31:05.184Z",
+      "stale": false
+    },
+    "TSM": {
+      "symbol": "TSM",
+      "resolvedSymbol": "TSM",
+      "name": "Taiwan Semiconductor Manufactur",
+      "price": 348.03,
+      "currency": "USD",
+      "exchange": "NYQ",
+      "marketTime": 1798491602,
+      "fetchedAt": "2026-12-29T09:31:05.197Z",
+      "stale": false
+    },
+    "VOO": {
+      "symbol": "VOO",
+      "resolvedSymbol": "VOO",
+      "name": "Vanguard S&P 500 ETF",
+      "price": 679.22,
+      "currency": "USD",
+      "exchange": "PCX",
+      "marketTime": 1798491600,
+      "fetchedAt": "2026-12-29T09:31:05.214Z",
       "stale": false
     },
     "XLI": {
@@ -638,7 +638,7 @@
       "currency": "USD",
       "exchange": "PCX",
       "marketTime": 1798491600,
-      "fetchedAt": "2026-12-29T01:52:14.225Z",
+      "fetchedAt": "2026-12-29T09:31:05.235Z",
       "stale": false
     }
   },
